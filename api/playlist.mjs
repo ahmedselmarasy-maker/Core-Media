@@ -4,6 +4,8 @@ import { readFile } from 'node:fs/promises';
 
 const ID_RE = /^[A-Za-z0-9_-]{10,100}$/;
 const VIDEO_RE = /^[A-Za-z0-9_-]{11}$/;
+// YouTube's automatic list of every public Short on the Core Media Production channel.
+const CORE_SHORTS_LIST = 'UUSHKDzLCZKhhWu2YBNsHUjIUQ';
 const cacheHeaders = {
   'Content-Type': 'application/json; charset=utf-8',
   'Cache-Control': 'public, max-age=0, s-maxage=1800, stale-while-revalidate=86400',
@@ -107,6 +109,14 @@ async function fromPublicPlaylistPage(playlistId) {
   if (!videos.length) throw new Error('No public videos were found in this playlist');
   return videos;
 }
+// Playlists that mix Shorts with full-length videos do not say which is which.
+export async function markShorts(videos, playlistId, readList = fromPublicPlaylistPage) {
+  if (playlistId === CORE_SHORTS_LIST || videos.every((video) => video.short)) return videos;
+  try {
+    const shorts = new Set((await readList(CORE_SHORTS_LIST)).map((video) => video.id));
+    return videos.map((video) => (shorts.has(video.id) ? { ...video, short: true } : video));
+  } catch (error) { console.error('Unable to read the Shorts list', error); return videos; }
+}
 async function fromYouTubeApi(playlistId, key) {
   let nextPage = '';
   const videos = [], seen = new Set();
@@ -144,6 +154,7 @@ export default {
         try { videos = await fromYouTubeApi(playlistId, process.env.YOUTUBE_API_KEY); }
         catch (_) { videos = await fromPublicPlaylistPage(playlistId); }
       } else videos = await fromPublicPlaylistPage(playlistId);
+      videos = await markShorts(videos, playlistId);
       return json({ videos: applyOverrides(videos, await readOverrides()), playlistId });
     } catch (error) {
       return json({ error: error?.message || 'Unable to read YouTube playlist' }, 502);

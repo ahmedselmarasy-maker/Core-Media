@@ -404,15 +404,39 @@
         "sourceProject": ""
       },
       {
-        "id": "core-yt-a5ZgkmqRijU",
+        "id": "core-playlist-PLUxiQrjmDTc0",
+        "type": "video",
+        "market": "egypt",
+        "category": "medical",
+        "title": "أعمال الأطباء (قناة Core Media)",
+        "file": "https://www.youtube.com/playlist?list=PLUxiQrjmDTc0",
+        "orientation": "auto",
+        "visible": true,
+        "sortOrder": 10,
+        "sourceProject": ""
+      },
+      {
+        "id": "core-playlist-PLHYHH9hj6paY",
+        "type": "video",
+        "market": "egypt",
+        "category": "education",
+        "title": "أعمال المدرسين (قناة Core Media)",
+        "file": "https://www.youtube.com/playlist?list=PLHYHH9hj6paY",
+        "orientation": "auto",
+        "visible": true,
+        "sortOrder": 10,
+        "sourceProject": ""
+      },
+      {
+        "id": "core-playlist-PLA0WE4PNlfxU",
         "type": "video",
         "market": "egypt",
         "category": "cat-1794418776299",
-        "title": "د. أحمد السنباوي | تحدي الفيزياء بين الطلبة",
-        "file": "https://youtu.be/a5ZgkmqRijU",
+        "title": "محاضرات كاملة (قناة Core Media)",
+        "file": "https://www.youtube.com/playlist?list=PLA0WE4PNlfxU",
         "orientation": "auto",
         "visible": true,
-        "sortOrder": 7,
+        "sortOrder": 10,
         "sourceProject": ""
       }
     ]
