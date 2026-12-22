@@ -402,6 +402,18 @@
         "visible": true,
         "sortOrder": 6,
         "sourceProject": ""
+      },
+      {
+        "id": "core-yt-a5ZgkmqRijU",
+        "type": "video",
+        "market": "egypt",
+        "category": "cat-1794418776299",
+        "title": "د. أحمد السنباوي | تحدي الفيزياء بين الطلبة",
+        "file": "https://youtu.be/a5ZgkmqRijU",
+        "orientation": "auto",
+        "visible": true,
+        "sortOrder": 7,
+        "sourceProject": ""
       }
     ]
   }
