@@ -78,7 +78,10 @@ body.cm-gateway-mode .cm-header.is-past-intro { transform: none; visibility: vis
 .cm-metric-number { color: var(--ink); }
 .cm-metric-label { color: var(--ink-soft); }
 .cm-hero-card-main { background: var(--navy-900); }
-.cm-hero-card { animation: none; }
+.cm-hero-card, .cm-hero-card-main, .cm-hero-card-secondary { animation: none; }
+.cm-hero-visual { min-height: 0; }
+.cm-hero-card-main { position: static; }
+.cm-hero-cover-image { aspect-ratio: 1600 / 652; }
 .cm-hero-card-secondary { position: static; width: auto; margin-top: 14px; background: var(--navy-800); }
 .cm-hero-tags span, .cm-pill-grid span { background: transparent; border: 1px solid var(--navy-line); color: var(--ink-soft); }
 .cm-card, .cm-hero-card, .cm-about-panel, .cm-portfolio-card, .cm-contact-item, .cm-contact-form, .cm-contact-form-wrapper { border-color: var(--navy-line); box-shadow: none; }
