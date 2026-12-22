@@ -38,6 +38,7 @@ const groups = context.window.cmClients.group(
   ['د محمدشوقي1', 'د محمد شوقي 2', 'Arkid2', 'اركيد', 'شرح | فيزياء | د. أحمد السنباوي', 'مس ريهام'], (title) => title);
 assert.deepEqual(Array.from(groups, (g) => [g.label, g.items.length].join(':')),
   ['د محمد شوقي:2', 'اركيد:2', 'د. أحمد السنباوي:1', 'مس ريهام:1']);
+assert.equal(context.window.cmClients.group(['أ. محمود قابيل | ملخص', 'مستر محمود قابيل3'], (t) => t).length, 1);
 const parse = (name) => ({ ...context.window.cmClients.parse(name) });
 assert.deepEqual(parse('د. محمد شوقي | علاج الخشونة'), { client: 'د. محمد شوقي', title: 'علاج الخشونة' });
 assert.deepEqual(parse('شرح التوالي | فيزياء 3 ثانوي | د. أحمد السنباوي'), { client: 'د. أحمد السنباوي', title: 'شرح التوالي · فيزياء 3 ثانوي' });

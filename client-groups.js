@@ -25,8 +25,10 @@
   };
   const clientOf = (name) => parse(name).client;
 
-  // Ignore spacing, dots and common Arabic spelling variants when matching names.
-  const keyOf = (name) => String(name || "").toLowerCase()
+  // Ignore spacing, dots, common Arabic spelling variants and how a person is addressed
+  // ("أ. محمود قابيل" and "مستر محمود قابيل" are the same client).
+  const HONORIFIC = /^(?:د|أ|م|دكتور|دكتورة|مستر|مس|أستاذ|أستاذة)[.\s]+/u;
+  const keyOf = (name) => String(name || "").trim().toLowerCase().replace(HONORIFIC, "")
     .replace(/[\s.\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
 
   // Returns clients in order of first appearance, each with its own items kept together.
