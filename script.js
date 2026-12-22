@@ -750,8 +750,12 @@ document.addEventListener("DOMContentLoaded", () => {
   // Landing page strip: one video per client, taking turns between the sections.
   const featuredRoot = document.getElementById("featured-works");
   let featuredIds = "";
+  // One slow playlist must not keep the whole strip hidden.
+  let featuredOverdue = false;
+  window.setTimeout(() => { featuredOverdue = true; if (!featuredIds) renderFeatured(); }, 4000);
   const renderFeatured = () => {
-    if (!featuredRoot || [...pendingPlaylistsByCategory.values()].some(Boolean)) return;
+    const waiting = [...pendingPlaylistsByCategory.values()].some(Boolean);
+    if (!featuredRoot || (waiting && !featuredOverdue)) return;
     // The strip shows client work, so the company's own reels stay in their section.
     const queues = visibleCategories().filter((category) => category.id !== "core-reels").map((category) => window.cmClients
       .group(portfolioData.filter((brand) => brandInCategory(brand, category.id)), (brand) => brand.name)

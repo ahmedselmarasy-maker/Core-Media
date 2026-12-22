@@ -10,7 +10,9 @@ const cacheHeaders = {
   'Content-Type': 'application/json; charset=utf-8',
   'Cache-Control': 'public, max-age=0, s-maxage=1800, stale-while-revalidate=86400',
 };
-const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: cacheHeaders });
+const json = (body, status = 200) => new Response(JSON.stringify(body), {
+  status, headers: status === 200 ? cacheHeaders : { ...cacheHeaders, 'Cache-Control': 'no-store' },
+});
 
 function parseInitialData(html) {
   const marker = 'var ytInitialData = ';
@@ -99,10 +101,15 @@ export function collectPlaylistVideos(data, playlistId) {
   visit(data);
   return videos.slice(0, 250);
 }
+// YouTube sometimes answers one request badly and the next one fine.
 async function fromPublicPlaylistPage(playlistId) {
+  try { return await readPublicPlaylistPage(playlistId); }
+  catch (_) { return readPublicPlaylistPage(playlistId); }
+}
+async function readPublicPlaylistPage(playlistId) {
   const response = await fetch(`https://www.youtube.com/playlist?list=${encodeURIComponent(playlistId)}`, {
     headers: { 'User-Agent': 'Mozilla/5.0 (compatible; CoreMediaPortfolio/1.0)', 'Accept-Language': 'ar,en;q=0.9' },
-    signal: AbortSignal.timeout(15000),
+    signal: AbortSignal.timeout(6000),
   });
   if (!response.ok) throw new Error(`YouTube playlist page returned ${response.status}`);
   const videos = collectPlaylistVideos(parseInitialData(await response.text()), playlistId);
