@@ -101,12 +101,6 @@ body.cm-category-mode #portfolio .cm-section-head :is(h1, h2).cm-category-displa
 .cm-media-section-heading { align-items: center; }
 .cm-media-section-heading h3 { color: var(--ink); font-weight: 800; }
 .cm-media-section-count { background: transparent; border-color: var(--navy-line); color: var(--ink-soft); }
-.cm-client-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
-.cm-client-filter { min-height: 44px; padding: 6px 18px; border: 1px solid var(--navy-line); border-radius: 999px; background: var(--navy-900); color: var(--ink); font: 700 15px "Cairo", sans-serif; cursor: pointer; }
-.cm-client-filter span { color: var(--ink-soft); font-weight: 600; margin-inline-start: 4px; }
-.cm-client-filter:hover { border-color: var(--amber); }
-.cm-client-filter[aria-pressed="true"] { background: var(--amber); border-color: var(--amber); color: #0a1e30; }
-.cm-client-filter[aria-pressed="true"] span { color: #0a1e30; }
 .cm-portfolio-card, .cm-portfolio-info { background: var(--navy-800); }
 .cm-portfolio-info h3, .cm-work-carousel .cm-portfolio-info h3 { color: var(--ink); font-size: 1rem; line-height: 1.6; }
 .cm-portfolio-work-title { margin: .15rem 0 0; color: var(--ink-soft); font-size: .88rem; line-height: 1.6; overflow-wrap: anywhere; }

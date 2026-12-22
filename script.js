@@ -717,7 +717,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const visibleCategories = () => EGYPT_CATEGORIES.filter((item) => item.visible !== false && hasWork(item));
   const slugFor = (category) => String(category.enLabel || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || category.id;
-  let activeClient = null;
   const gridEl = document.getElementById("category-grid");
   const screenEl = document.getElementById("category-screen");
   const backButton = document.getElementById("back-to-guide");
@@ -841,19 +840,10 @@ document.addEventListener("DOMContentLoaded", () => {
           failures.map(f => '<a href="' + escAttr(f.url) + '" target="_blank" rel="noopener noreferrer">' + escAttr(f.name) + ' ↗</a>').join(' · ') +
         '</p>'
       : '';
-    // Keep each client's videos next to each other, and offer the clients as filters.
-    const clients = window.cmClients.group(videos, brand => brand.name);
-    const filterClients = clients.length > 1 ? clients.filter(client => client.items.length > 1) : [];
-    if (!filterClients.some(client => client.key === activeClient)) activeClient = null;
-    const shownVideos = clients.filter(client => !activeClient || client.key === activeClient)
+    // Keep each client's videos next to each other. Never list clients with their number of
+    // works: clients of the same field see each other here.
+    const shownVideos = window.cmClients.group(videos, brand => brand.name)
       .flatMap(client => client.items.map(brand => ({ ...brand, clientLabel: client.label })));
-    const filterButton = (key, label, count) =>
-      '<button type="button" class="cm-client-filter" data-client="' + escAttr(key) + '" aria-pressed="' + ((activeClient || "") === key) + '">' +
-        escAttr(label) + ' <span>' + count + '</span></button>';
-    const filterMarkup = filterClients.length && !waiting
-      ? '<div class="cm-client-filters" role="group" aria-label="اختار العميل">' + filterButton("", "الكل", videos.length) +
-          filterClients.map(client => filterButton(client.key, client.label, client.items.length)).join("") + '</div>'
-      : '';
     const section = (type, title, noun, list, count, extra) =>
       '<section class="cm-media-section cm-media-' + type + '" aria-labelledby="cm-' + type + '-heading">' +
         '<div class="cm-media-section-heading"><h3 id="cm-' + type + '-heading">' + title + '</h3>' +
@@ -863,7 +853,7 @@ document.addEventListener("DOMContentLoaded", () => {
     groupsRoot.innerHTML =
       '<div class="cm-media-category-layout">' +
         (videos.length || waiting || failures.length
-          ? section("videos", "الفيديوهات", "فيديو", filterMarkup + (videos.length ? carouselMarkup(shownVideos, "video") : ""), videos.length, loadingMarkup + errorMarkup) : "") +
+          ? section("videos", "الفيديوهات", "فيديو", videos.length ? carouselMarkup(shownVideos, "video") : "", videos.length, loadingMarkup + errorMarkup) : "") +
         (designs.length ? section("designs", "التصميمات", "تصميم", carouselMarkup(designs, "design"), designs.length, "") : "") +
       '</div>';
     // Match the bilingual names and color pairing on the category-selection cards.
@@ -942,7 +932,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const category = visibleCategories().find((item) => item.id === id);
     if (!category) return showCategoryGuide(changeHistory);
     activeCategory = category.id;
-    activeClient = null;
     renderSelectedCategory(category);
     setCurrentView("category");
     setUrl("category", category.id, changeHistory);
@@ -989,13 +978,6 @@ document.addEventListener("DOMContentLoaded", () => {
   backButton?.addEventListener("click", () => showCategoryGuide());
   document.getElementById("portfolio-groups")?.addEventListener("click", (event) => {
     if (event.target.closest("#category-empty-back")) showCategoryGuide();
-  });
-  document.getElementById("portfolio-groups")?.addEventListener("click", (event) => {
-    const filter = event.target.closest("[data-client]");
-    if (!filter) return;
-    activeClient = filter.getAttribute("data-client") || null;
-    renderSelectedCategory(EGYPT_CATEGORIES.find((item) => item.id === activeCategory));
-    document.querySelector(`[data-client="${CSS.escape(activeClient || "")}"]`)?.focus({ preventScroll: true });
   });
   document.addEventListener("click", (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey) return;
