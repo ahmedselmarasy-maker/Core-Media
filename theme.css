@@ -115,7 +115,9 @@ body.cm-category-mode #portfolio .cm-section-head :is(h1, h2).cm-category-displa
 .cm-work-carousel[data-work-carousel="video"] .is-portrait .cm-portfolio-thumb { aspect-ratio: 9 / 16; }
 #featured-works .cm-work-carousel-track { align-items: center; }
 #featured-works .cm-portfolio-card { height: auto; }
-.cm-media-designs .cm-portfolio-thumb { background: var(--navy-900); }
+.cm-media-designs .cm-work-carousel .cm-portfolio-thumb { background: var(--navy-900); aspect-ratio: 4 / 5; }
+/* Text in a design must never be cropped. */
+.cm-media-designs .cm-portfolio-thumb.has-cover img { object-fit: contain; }
 .cm-media-play-indicator { font-size: 1.1rem !important; width: 50px; height: 50px; }
 
 /* Contact */

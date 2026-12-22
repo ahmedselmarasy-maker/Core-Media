@@ -45,6 +45,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .samples { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .samples a { display: block; height: 100%; border-radius: 16px; overflow: hidden; background: var(--card); text-decoration: none; font-weight: 700; line-height: 1.6; }
 .samples img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
+.samples img.design { aspect-ratio: 4 / 5; }
 .samples span { display: block; padding: 12px 14px 16px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; }
 .cards a { display: block; height: 100%; padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); text-decoration: none; }

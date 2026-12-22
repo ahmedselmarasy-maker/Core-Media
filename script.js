@@ -765,7 +765,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!featuredRoot || (waiting && !featuredOverdue)) return;
     // The strip shows client work, so the company's own reels stay in their section.
     const queues = visibleCategories().filter((category) => category.id !== "core-reels").map((category) => window.cmClients
-      .group(portfolioData.filter((brand) => brandInCategory(brand, category.id)), (brand) => brand.name)
+      .group(portfolioData.filter((brand) => brandInCategory(brand, category.id) && mediaByType(brand, "video").length), (brand) => brand.name)
       .map((client) => ({ ...client.items[0], clientLabel: client.label })));
     const picks = [];
     for (let turn = 0; picks.length < 8 && queues.some((queue) => queue[turn]); turn += 1) {
@@ -828,7 +828,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // These are individual media items in the new CMS. Keep legacy brands
     // compatible by showing only the relevant media inside each gallery.
     const designs = categoryItems.filter(brand => mediaByType(brand, "design").length)
-      .map(brand => ({ ...brand, media: mediaByType(brand, "design") }));
+      .map(brand => ({ ...brand, media: mediaByType(brand, "design"), clientLabel: window.cmClients.clientOf(brand.name) }));
     const videos = categoryItems.filter(brand => mediaByType(brand, "video").length)
       .map(brand => ({ ...brand, media: mediaByType(brand, "video") }));
     const waiting = (pendingPlaylistsByCategory.get(category.id) || 0) > 0;

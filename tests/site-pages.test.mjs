@@ -42,11 +42,11 @@ assert.match(html, /<link rel="canonical" href="https:\/\/example\.com\/works\/m
 assert.equal(html.match(/<title>/g).length, 1);
 res = await get(page, '/about');
 assert.match(await res.text(), /<title>من نحن/);
-res = await get(page, '/api/page?path=/works/restaurants');
+res = await get(page, '/api/page?path=/works/other-projects');
 assert.equal(res.status, 302, 'An empty section returns to the landing page');
 
 const xml = await (await get(sitemap, '/api/sitemap')).text();
-assert.ok(xml.includes('https://example.com/works/lectures') && !xml.includes('/works/restaurants'));
+assert.ok(xml.includes('https://example.com/works/lectures') && xml.includes('/works/restaurants') && !xml.includes('/works/other-projects'));
 assert.match(await (await get(sitemap, '/api/sitemap?type=robots')).text(), /Sitemap: https:\/\/example\.com\/sitemap\.xml/);
 
 // Every address in the sitemap opens, has one h1 and one title, and translations point at each other.
