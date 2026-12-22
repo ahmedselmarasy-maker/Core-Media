@@ -216,7 +216,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ["education", "تعليم"], ["other", "نجوم / عام"], ["beauty", "تجميل"],
     ["retail", "متاجر"], ["realestate", "عقارات"], ["fitness", "رياضة"],
     ["tech", "تقنية"], ["cars", "سيارات"], ["law", "قانون"],
-    ["events", "فعاليات"], ["hotel", "فنادق"],
+    ["events", "فعاليات"], ["hotel", "فنادق"], ["heart", "علاقات"], ["playlists", "فيديوهات"],
   ];
 
   let data = [];

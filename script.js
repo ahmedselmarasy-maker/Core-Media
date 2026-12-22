@@ -688,6 +688,7 @@ document.addEventListener("DOMContentLoaded", () => {
     law: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 6h14M4 6l-3 6h6L4 6Zm16 0-3 6h6l-3-6ZM6 21h12"/></svg>',
     events: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18m-10 4 1 2 3 .3-2 2 .5 3-2.5-1.5L8 22l.5-3-2-2 3-.3 1.5-2Z"/></svg>',
     hotel: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V6h18v15M8 6V3h8v3M2 21h20M8 10h2m4 0h2m-8 4h2m4 0h2m-6 7v-4h4v4"/></svg>',
+    heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11Z"/></svg>',
     playlists: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 9h16M4 13h7m2 2 7 4-7 4v-8Z"/></svg>',
   };
   const categoryArrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>';
@@ -751,7 +752,8 @@ document.addEventListener("DOMContentLoaded", () => {
   let featuredIds = "";
   const renderFeatured = () => {
     if (!featuredRoot || [...pendingPlaylistsByCategory.values()].some(Boolean)) return;
-    const queues = visibleCategories().map((category) => window.cmClients
+    // The strip shows client work, so the company's own reels stay in their section.
+    const queues = visibleCategories().filter((category) => category.id !== "core-reels").map((category) => window.cmClients
       .group(portfolioData.filter((brand) => brandInCategory(brand, category.id)), (brand) => brand.name)
       .map((client) => ({ ...client.items[0], clientLabel: client.label })));
     const picks = [];

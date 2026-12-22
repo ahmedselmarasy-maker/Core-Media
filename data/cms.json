@@ -187,6 +187,46 @@
           "coverUrl": ""
         },
         {
+          "id": "platforms",
+          "label": "منصات تعليمية",
+          "enLabel": "Learning Platforms",
+          "icon": "tech",
+          "visible": true,
+          "description": "",
+          "tagline": "",
+          "coverUrl": ""
+        },
+        {
+          "id": "shops",
+          "label": "محلات وبراندات",
+          "enLabel": "Shops & Brands",
+          "icon": "retail",
+          "visible": true,
+          "description": "",
+          "tagline": "",
+          "coverUrl": ""
+        },
+        {
+          "id": "relationships",
+          "label": "علاقات وزواج",
+          "enLabel": "Relationships",
+          "icon": "heart",
+          "visible": true,
+          "description": "",
+          "tagline": "",
+          "coverUrl": ""
+        },
+        {
+          "id": "core-reels",
+          "label": "فيديوهات كور ميديا",
+          "enLabel": "Core Media Reels",
+          "icon": "playlists",
+          "visible": true,
+          "description": "",
+          "tagline": "",
+          "coverUrl": ""
+        },
+        {
           "id": "other",
           "label": "مشاريع أخرى",
           "enLabel": "Other Projects",
@@ -324,7 +364,7 @@
         "type": "video",
         "market": "egypt",
         "category": "cat-1794418776299",
-        "title": "أ. محمود قابيل | حل أسئلة التاريخ - تانية بكالوريا",
+        "title": "أ. محمود قابيل | حل الدرس الأول: بناء الدولة المصرية - تاريخ تانية بكالوريا",
         "file": "https://youtu.be/0W_KOCE1-MI",
         "orientation": "auto",
         "visible": true,
@@ -437,6 +477,54 @@
         "orientation": "auto",
         "visible": true,
         "sortOrder": 10,
+        "sourceProject": ""
+      },
+      {
+        "id": "core-playlist-PLGEWiNSz0IwY",
+        "type": "video",
+        "market": "egypt",
+        "category": "platforms",
+        "title": "أعمال المنصات التعليمية",
+        "file": "https://www.youtube.com/playlist?list=PLGEWiNSz0IwY",
+        "orientation": "auto",
+        "visible": true,
+        "sortOrder": 0,
+        "sourceProject": ""
+      },
+      {
+        "id": "core-playlist-PLd40IR8yfR4E",
+        "type": "video",
+        "market": "egypt",
+        "category": "shops",
+        "title": "أعمال المحلات والبراندات",
+        "file": "https://www.youtube.com/playlist?list=PLd40IR8yfR4E",
+        "orientation": "auto",
+        "visible": true,
+        "sortOrder": 0,
+        "sourceProject": ""
+      },
+      {
+        "id": "core-playlist-PLX46fBNKggtU",
+        "type": "video",
+        "market": "egypt",
+        "category": "relationships",
+        "title": "فيديوهات العلاقات والزواج",
+        "file": "https://www.youtube.com/playlist?list=PLX46fBNKggtU",
+        "orientation": "auto",
+        "visible": true,
+        "sortOrder": 0,
+        "sourceProject": ""
+      },
+      {
+        "id": "core-playlist-PLCsOqA2hXOEI",
+        "type": "video",
+        "market": "egypt",
+        "category": "core-reels",
+        "title": "فيديوهات كور ميديا",
+        "file": "https://www.youtube.com/playlist?list=PLCsOqA2hXOEI",
+        "orientation": "auto",
+        "visible": true,
+        "sortOrder": 0,
         "sourceProject": ""
       }
     ]

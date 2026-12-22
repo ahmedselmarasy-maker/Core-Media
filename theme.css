@@ -61,7 +61,7 @@ body.cm-gateway-mode .cm-header.is-past-intro { transform: none; visibility: vis
 .cm-category-choice { text-decoration: none; }
 .cm-category-loading a { color: var(--amber); text-decoration: underline; }
 .cm-category-grid { display: flex; flex-wrap: wrap; justify-content: center; }
-.cm-category-choice { flex: 0 1 calc((100% - 60px) / 5); min-width: 200px; }
+.cm-category-choice { flex: 0 1 calc((100% - 45px) / 4); min-width: 200px; }
 .cm-category-choice-num { color: #86a8c4; }
 .cm-section, .cm-section-muted { background: var(--navy-950); }
 #featured, #services { padding-block: clamp(56px, 8vw, 96px); }
