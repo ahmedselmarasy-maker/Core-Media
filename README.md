@@ -23,5 +23,6 @@ Old client media and migration/setup files were deleted from the current branch.
 - `/services/<slug>` and `/en/services/<slug>`: texts in `lib/services.mjs`, layout in `lib/site-pages.mjs`, styles in `pages.css`.
 - `/en`: the English home page, in `lib/site-pages.mjs`.
 - `/works/<section>`: the sentence under each section is its description in the admin panel; search titles are in `lib/seo.mjs`.
+- `google1113e0546a53efa0.html` proves site ownership to Google Search Console. Do not delete it.
 - Phone, email, address, hours and social profiles for search engines: `lib/company.mjs`. The visible address and the JSON-LD block in `index.html` are static copies: update both when these facts change.
 - Moving to a new domain: every page follows the domain it is opened on except the home page. Replace `core-media-eg.vercel.app` in `index.html`, then redirect the old domain to the new one in Vercel.
