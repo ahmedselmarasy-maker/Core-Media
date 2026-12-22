@@ -6,6 +6,9 @@ Live Core Media website and admin dashboard, deployed from GitHub to Vercel.
 - `data/cms.json` is the **only** CMS data file.
 - Videos are linked from YouTube playlists or individual YouTube videos, not uploaded to the repository.
 - Designs must be externally hosted direct HTTPS image URLs (WebP, JPG or PNG), for example Cloudinary or ImageKit. Image files are not uploaded into GitHub. The old file uploader is intentionally disabled.
+- Pages: `/` (sections, selected works, services), `/works/<section>`, `/about`, `/contact`. `api/page.mjs` serves `index.html` with each page's own title and sharing data; `api/sitemap.mjs` serves `/sitemap.xml` and `/robots.txt`.
+- Sections with no visible work are hidden automatically. `theme.css` holds the brand look and loads last.
+- When the domain changes, update the `core-media-eg.vercel.app` links in the `seo` block of `index.html`.
 - The live version does **not** depend on Supabase or on old client-project records.
 
 ## Deployment environment

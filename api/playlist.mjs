@@ -19,7 +19,7 @@ function parseInitialData(html) {
     const char = html[i];
     if (inString) {
       if (escaped) escaped = false;
-      else if (char === '\\\\') escaped = true;
+      else if (char === '\\') escaped = true;
       else if (char === '"') inString = false;
       continue;
     }
@@ -33,10 +33,11 @@ function parseInitialData(html) {
   throw new Error('YouTube playlist data could not be parsed');
 }
 
-function cleanTitle(value) {
+// Shorts titles arrive as "<title>, <view count> - play Short"; keep only the title.
+export function cleanTitle(value) {
   return String(value || '')
-    .replace(/,\\s*(?:No views|\\d[\\d,.]* views|لا مشاهدات|مشاهدة واحدة|\\d[\\d,.]* مشاهدة)\\s*-\\s*(?:play Short|تشغيل فيديو Shorts)$/i, '')
-    .replace(/\\s*-\\s*(?:play Short|تشغيل فيديو Shorts)$/i, '')
+    .replace(/\s*-\s*(?:play Short|تشغيل فيديو Shorts)$/i, '')
+    .replace(/,\s*(?:(?:no|[\d.,]+\s*(?:thousand|million|[KMB])?)\s+views?|(?:لا\s+)?مشاهد\S*(?:\s+\S+)?|[\d.,\u0660-\u0669]+\s*(?:ألف|آلاف|مليون)?\s*مشاهد\S*)$/i, '')
     .trim();
 }
 function rendererTitle(renderer) {
@@ -47,10 +48,10 @@ function rendererTitle(renderer) {
 }
 function collectPlaylistVideos(data, playlistId) {
   const videos = [], seen = new Set();
-  const add = (id, title) => {
+  const add = (id, title, short = false) => {
     if (!VIDEO_RE.test(String(id || '')) || seen.has(id)) return;
     seen.add(id);
-    videos.push({ id, title: cleanTitle(title) || `فيديو ${videos.length + 1}` });
+    videos.push({ id, title: cleanTitle(title) || `فيديو ${videos.length + 1}`, ...(short ? { short } : {}) });
   };
   const visit = (node) => {
     if (!node || typeof node !== 'object') return;
@@ -61,7 +62,7 @@ function collectPlaylistVideos(data, playlistId) {
         if (!value || typeof value !== 'object') return;
         if (Array.isArray(value)) { for (const item of value) findReel(item); return; }
         const endpoint = value.reelWatchEndpoint;
-        if (endpoint?.playlistId === playlistId) add(endpoint.videoId, shorts.accessibilityText);
+        if (endpoint?.playlistId === playlistId) add(endpoint.videoId, shorts.accessibilityText, true);
         for (const child of Object.values(value)) findReel(child);
       };
       findReel(shorts);

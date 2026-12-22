@@ -3,20 +3,37 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Core Media | حلول تسويقية متكاملة</title>
-    <meta
-      name="description"
-      content="Core Media - حلول تسويقية متكاملة: الاستراتيجية التسويقية، صناعة المحتوى، الهوية البصرية، تخطيط الحملات، التصميم والفيديو، وشراء الإعلانات."
-    />
+    <!-- seo:start --><title>Core Media | فيديوهات وتصميمات وتسويق لنشاطك</title>
+    <meta name="description" content="Core Media استوديو تسويق وإنتاج محتوى: فكرة وسكريبت وتصوير ومونتاج وتصميم وإعلانات. اختار مجالك وشوف شغلنا فيه." />
+    <link rel="canonical" href="https://core-media-eg.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Core Media" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta property="og:title" content="Core Media | فيديوهات وتصميمات وتسويق لنشاطك" />
+    <meta property="og:description" content="Core Media استوديو تسويق وإنتاج محتوى: فكرة وسكريبت وتصوير ومونتاج وتصميم وإعلانات. اختار مجالك وشوف شغلنا فيه." />
+    <meta property="og:url" content="https://core-media-eg.vercel.app/" />
+    <meta property="og:image" content="https://core-media-eg.vercel.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" /><!-- seo:end -->
+    <meta name="theme-color" content="#061523" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>
+      // The logo intro plays on the first visit only.
+      try { if (localStorage.getItem("cmIntroSeen")) document.documentElement.classList.add("cm-skip-intro"); } catch (_) {}
+      // Inner pages wait for their own content instead of flashing the landing page.
+      if (location.pathname !== "/" || location.search) document.documentElement.classList.add("cm-route-pending");
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="gateway.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/gateway.css" />
+    <link rel="stylesheet" href="/theme.css" />
   </head>
   <body class="cm-gateway-mode">
     <!-- Preloader / Splash Screen -->
@@ -24,23 +41,23 @@
       <div class="cm-preloader-content">
         <div class="cm-preloader-logo-stage" id="preloader-logo-stage">
           <!-- The original logo is split into the stationary typography/O and the moving camera. -->
-          <img src="core-logo-body.webp" alt="Core Media Logo" class="cm-preloader-logo" id="preloader-logo" width="2048" height="863" />
+          <img src="/core-logo-body-light.webp" alt="Core Media Logo" class="cm-preloader-logo" id="preloader-logo" width="2048" height="863" />
           <div class="cm-lens-stage" aria-hidden="true">
-            <img class="cm-lens-glass" src="core-lens-glass.webp" alt="" width="390" height="390" />
+            <img class="cm-lens-glass" src="/core-lens-glass.webp" alt="" width="390" height="390" />
             <svg class="cm-lens-svg" viewBox="0 0 390 390" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
               <defs><clipPath id="cm-lens-iris-clip"><circle cx="195" cy="195" r="136" /></clipPath></defs>
               <g clip-path="url(#cm-lens-iris-clip)" id="cm-lens-shutter-blades"></g>
             </svg>
-            <img class="cm-lens-bezel" src="core-lens-bezel.webp" alt="" width="390" height="390" />
+            <img class="cm-lens-bezel" src="/core-lens-bezel.webp" alt="" width="390" height="390" />
             <div class="cm-lens-capture-glow"></div>
           </div>
         </div>
         <div class="cm-preloader-text">
-          <h1 class="cm-preloader-name" id="preloader-name"></h1>
+          <p class="cm-preloader-name" id="preloader-name"></p>
           <p class="cm-preloader-tagline" id="preloader-tagline"></p>
         </div>
-
       </div>
+      <button type="button" class="cm-preloader-skip" id="preloader-skip">تخطي</button>
     </div>
 
     <!-- Full-screen category guide: the only view shown after the logo animation. -->
@@ -49,7 +66,7 @@
       <div class="cm-category-ambient cm-category-ambient-gold" aria-hidden="true"></div>
       <div class="cm-category-shell">
         <div class="cm-category-brand">
-          <img class="cm-gateway-logo-img" src="core-logo.webp" alt="Core Media & Production" />
+          <img class="cm-gateway-logo-img" src="/core-logo-light.webp" alt="Core Media & Production" />
         </div>
         <div class="cm-category-intro">
           <span class="cm-category-overline"><span class="cm-category-overline-dot"></span> <span data-cm="guide-eyebrow">BEYOND CONTENT</span></span>
@@ -62,15 +79,15 @@
         <nav class="cm-guide-links" aria-label="صفحات Core Media">
           <span class="cm-guide-links-label" data-cm="guide-links-label">أو تعرّف علينا أكثر</span>
           <div class="cm-guide-links-list">
-            <a href="?view=home" data-cm-view="home" class="cm-guide-link">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
-              <span>الصفحة الرئيسية</span>
+            <a href="#services" class="cm-guide-link">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v6H4zM13 14h7v6h-7z"/></svg>
+              <span>خدماتنا</span>
             </a>
-            <a href="?view=about" data-cm-view="about" class="cm-guide-link">
+            <a href="/about" data-cm-view="about" class="cm-guide-link">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></svg>
               <span>من نحن</span>
             </a>
-            <a href="?view=contact" data-cm-view="contact" class="cm-guide-link">
+            <a href="/contact" data-cm-view="contact" class="cm-guide-link">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.6 0-3.1-.44-4.4-1.2L3 20l1.35-4.5a8.5 8.5 0 1 1 16.65-4z"/><path d="M8 10h8m-8 4h5"/></svg>
               <span>تواصل معنا</span>
             </a>
@@ -84,7 +101,7 @@
     <header class="cm-header" id="top">
       <div class="cm-container cm-header-inner">
         <div class="cm-logo">
-          <img src="core-logo.webp" alt="Core Media Logo" class="cm-logo-mark" />
+          <img src="/core-logo-light.webp" alt="Core Media Logo" class="cm-logo-mark" />
           <div class="cm-logo-text">
             <span class="cm-logo-name">Core Media</span>
             <span class="cm-logo-tagline">Media &amp; Production</span>
@@ -92,12 +109,12 @@
         </div>
         <button type="button" class="cm-back-to-guide" id="back-to-guide" aria-label="العودة لاختيار الأقسام"><span aria-hidden="true">↩</span> اختيار قسم</button>
         <nav class="cm-nav" aria-label="التنقل بين صفحات الموقع">
-          <a href="?view=home" data-cm-view="home">الرئيسية</a>
-          <a href="?view=about" data-cm-view="about">من نحن</a>
-          <a href="?view=guide" data-cm-view="guide">الأقسام</a>
-          <a href="?view=contact" data-cm-view="contact">تواصل معنا</a>
+          <a href="/" data-cm-view="guide">الرئيسية</a>
+          <a href="/#services">خدماتنا</a>
+          <a href="/about" data-cm-view="about">من نحن</a>
+          <a href="/contact" data-cm-view="contact">تواصل معنا</a>
         </nav>
-        <a href="?view=contact" data-cm-view="contact" class="cm-btn cm-btn-outline">احجز استشارة</a>
+        <a href="/contact" data-cm-view="contact" class="cm-btn cm-btn-outline">احجز استشارة</a>
         <button class="cm-nav-toggle" aria-label="تبديل القائمة">
           <span></span><span></span>
         </button>
@@ -105,105 +122,14 @@
     </header>
 
     <main>
-      <!-- Hero / Homepage -->
-      <section class="cm-hero" id="home">
-        <div class="cm-container cm-hero-grid">
-          <div class="cm-hero-text" data-aos="fade-left">
-            <div class="cm-badge" data-aos="fade-down" data-aos-delay="200" data-cm="hero-badge">تسويق • محتوى • إعلام</div>
-            <h1 data-aos="fade-up" data-aos-delay="400">
-              Core Media
-              <span class="cm-highlight-row">
-                <span class="cm-highlight" data-cm="hero-highlight">تجربة تسويق متكاملة</span>
-                <button
-                  type="button"
-                  class="cm-tag cm-hero-video-trigger"
-                  id="cm-intro-video-trigger"
-                  hidden
-                >
-                  Video.Core
-                </button>
-              </span>
-            </h1>
-            <p data-aos="fade-up" data-aos-delay="600" data-cm="hero-subtitle">
-              نساعد العلامات التجارية والشركات الناشئة وصناع المحتوى على بناء
-              منظومات تسويقية قوية، من الاستراتيجية وصناعة المحتوى إلى شراء
-              الإعلانات والإنتاج الإبداعي.
-            </p>
-            <div class="cm-hero-actions" data-aos="fade-up" data-aos-delay="800">
-              <a href="#contact" class="cm-btn" data-cm="hero-cta-primary">احجز مكالمة استراتيجية</a>
-              <a href="#portfolio" class="cm-link" data-cm="hero-cta-secondary">شاهد أعمالنا</a>
-            </div>
-            <div class="cm-hero-metrics" data-aos="fade-up" data-aos-delay="1000">
-              <div>
-                <span class="cm-metric-number" data-cm="metric-0-number">+50</span>
-                <span class="cm-metric-label" data-cm="metric-0-label">علامة تجارية</span>
-              </div>
-              <div>
-                <span class="cm-metric-number" data-cm="metric-1-number">+200</span>
-                <span class="cm-metric-label" data-cm="metric-1-label">حملة</span>
-              </div>
-              <div>
-                <span class="cm-metric-number" data-cm="metric-2-number">360°</span>
-                <span class="cm-metric-label" data-cm="metric-2-label">تسويق</span>
-              </div>
-            </div>
+      <!-- Selected works: one video per client, mixed across sections -->
+      <section class="cm-section" id="featured" hidden>
+        <div class="cm-container">
+          <div class="cm-section-head">
+            <h2 class="cm-gradient-text">من شغلنا</h2>
+            <p>عينة من فيديوهات عملائنا في كل المجالات.</p>
           </div>
-          <div class="cm-hero-visual" data-aos="fade-right" data-aos-delay="400">
-            <div class="cm-hero-card cm-hero-card-main">
-              <div class="cm-hero-cover-frame">
-                <img src="core-brand-cover.jpg" alt="Core Media brand cover" class="cm-hero-cover-image" />
-              </div>
-              <div class="cm-hero-tags">
-                <span>الاستراتيجية التسويقية</span>
-                <span>صناعة المحتوى</span>
-                <span>شراء الإعلانات</span>
-                <span>الهوية البصرية</span>
-              </div>
-            </div>
-            <div class="cm-hero-card cm-hero-card-secondary">
-              <p data-cm="hero-quote">“بنحوّل أفكارك لمحتوى يلفت النظر ويسيب أثر.”</p>
-              <span class="cm-hero-card-client" data-cm="hero-quote-caption">إبداع في كل تفصيلة.. ونتائج تصنع الفرق.</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Who We Are -->
-      <section class="cm-section" id="about">
-        <div class="cm-container cm-two-col">
-          <div data-aos="fade-left">
-            <h2 class="cm-gradient-text" data-cm="about-title">من نحن</h2>
-            <p data-cm="about-text">
-              Core Media هو استوديو تسويق متكامل يجمع الاستراتيجية والإبداع
-              والإعلام في مكان واحد. نتعاون مع العلامات التجارية والشركات
-              الناشئة والأعمال المعتمدة على المحتوى لتصميم حملات تؤثر في الناس
-              وتحقق نتائج ملموسة.
-            </p>
-            <div class="cm-pill-grid" data-cm="about-pills">
-              <span data-aos="zoom-in" data-aos-delay="100">استراتيجية مبنية على البيانات</span>
-              <span data-aos="zoom-in" data-aos-delay="200">محتوى يقوده السرد</span>
-              <span data-aos="zoom-in" data-aos-delay="300">هوية بصرية قوية</span>
-              <span data-aos="zoom-in" data-aos-delay="400">إعلام قائم على الأداء</span>
-            </div>
-          </div>
-          <div class="cm-about-panel" data-aos="fade-right">
-            <div class="cm-about-row">
-              <div data-aos="fade-up" data-aos-delay="200">
-                <h3 class="cm-gradient-text" data-cm="about-philosophy-title">فلسفتنا</h3>
-                <p data-cm="about-philosophy-text">
-                  كل علامة تجارية لديها قصة أساسية، ومهمتنا تحويلها إلى صور
-                  ورسائل وإعلام لا يمكن لجمهورك تجاهله.
-                </p>
-              </div>
-              <div data-aos="fade-up" data-aos-delay="400">
-                <h3 class="cm-gradient-text" data-cm="about-who-title">من نعمل معه</h3>
-                <p data-cm="about-who-text">
-                  علامات تجارية راسخة، شركات ناشئة طموحة، وصناع محتوى وأعمال
-                  تبحث عن تسويق متكامل وليس منشورات عشوائية.
-                </p>
-              </div>
-            </div>
-          </div>
+          <div id="featured-works"></div>
         </div>
       </section>
 
@@ -299,6 +225,108 @@
         </div>
       </section>
 
+      <!-- Company band -->
+      <section class="cm-hero" id="home">
+        <div class="cm-container cm-hero-grid">
+          <div class="cm-hero-text" data-aos="fade-left">
+            <div class="cm-badge" data-aos="fade-down" data-aos-delay="200" data-cm="hero-badge">تسويق • محتوى • إعلام</div>
+            <h2 data-aos="fade-up" data-aos-delay="400">
+              Core Media
+              <span class="cm-highlight-row">
+                <span class="cm-highlight" data-cm="hero-highlight">تجربة تسويق متكاملة</span>
+                <button
+                  type="button"
+                  class="cm-tag cm-hero-video-trigger"
+                  id="cm-intro-video-trigger"
+                  hidden
+                >
+                  Video.Core
+                </button>
+              </span>
+            </h2>
+            <p data-aos="fade-up" data-aos-delay="600" data-cm="hero-subtitle">
+              نساعد العلامات التجارية والشركات الناشئة وصناع المحتوى على بناء
+              منظومات تسويقية قوية، من الاستراتيجية وصناعة المحتوى إلى شراء
+              الإعلانات والإنتاج الإبداعي.
+            </p>
+            <div class="cm-hero-actions" data-aos="fade-up" data-aos-delay="800">
+              <a href="/contact" data-cm-view="contact" class="cm-btn" data-cm="hero-cta-primary">احجز مكالمة استراتيجية</a>
+              <a href="#portfolio" class="cm-link" data-cm="hero-cta-secondary">شاهد أعمالنا</a>
+            </div>
+            <div class="cm-hero-metrics" data-aos="fade-up" data-aos-delay="1000">
+              <div>
+                <span class="cm-metric-number" data-cm="metric-0-number">+50</span>
+                <span class="cm-metric-label" data-cm="metric-0-label">علامة تجارية</span>
+              </div>
+              <div>
+                <span class="cm-metric-number" data-cm="metric-1-number">+200</span>
+                <span class="cm-metric-label" data-cm="metric-1-label">حملة</span>
+              </div>
+              <div>
+                <span class="cm-metric-number" data-cm="metric-2-number">360°</span>
+                <span class="cm-metric-label" data-cm="metric-2-label">تسويق</span>
+              </div>
+            </div>
+          </div>
+          <div class="cm-hero-visual" data-aos="fade-right" data-aos-delay="400">
+            <div class="cm-hero-card cm-hero-card-main">
+              <div class="cm-hero-cover-frame">
+                <img src="/core-brand-cover.jpg" alt="Core Media brand cover" class="cm-hero-cover-image" />
+              </div>
+              <div class="cm-hero-tags">
+                <span>الاستراتيجية التسويقية</span>
+                <span>صناعة المحتوى</span>
+                <span>شراء الإعلانات</span>
+                <span>الهوية البصرية</span>
+              </div>
+            </div>
+            <div class="cm-hero-card cm-hero-card-secondary">
+              <p data-cm="hero-quote">“بنحوّل أفكارك لمحتوى يلفت النظر ويسيب أثر.”</p>
+              <span class="cm-hero-card-client" data-cm="hero-quote-caption">إبداع في كل تفصيلة.. ونتائج تصنع الفرق.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Who We Are -->
+      <section class="cm-section" id="about">
+        <div class="cm-container cm-two-col">
+          <div data-aos="fade-left">
+            <h2 class="cm-gradient-text" data-cm="about-title">من نحن</h2>
+            <p data-cm="about-text">
+              Core Media هو استوديو تسويق متكامل يجمع الاستراتيجية والإبداع
+              والإعلام في مكان واحد. نتعاون مع العلامات التجارية والشركات
+              الناشئة والأعمال المعتمدة على المحتوى لتصميم حملات تؤثر في الناس
+              وتحقق نتائج ملموسة.
+            </p>
+            <div class="cm-pill-grid" data-cm="about-pills">
+              <span data-aos="zoom-in" data-aos-delay="100">استراتيجية مبنية على البيانات</span>
+              <span data-aos="zoom-in" data-aos-delay="200">محتوى يقوده السرد</span>
+              <span data-aos="zoom-in" data-aos-delay="300">هوية بصرية قوية</span>
+              <span data-aos="zoom-in" data-aos-delay="400">إعلام قائم على الأداء</span>
+            </div>
+          </div>
+          <div class="cm-about-panel" data-aos="fade-right">
+            <div class="cm-about-row">
+              <div data-aos="fade-up" data-aos-delay="200">
+                <h3 class="cm-gradient-text" data-cm="about-philosophy-title">فلسفتنا</h3>
+                <p data-cm="about-philosophy-text">
+                  كل علامة تجارية لديها قصة أساسية، ومهمتنا تحويلها إلى صور
+                  ورسائل وإعلام لا يمكن لجمهورك تجاهله.
+                </p>
+              </div>
+              <div data-aos="fade-up" data-aos-delay="400">
+                <h3 class="cm-gradient-text" data-cm="about-who-title">من نعمل معه</h3>
+                <p data-cm="about-who-text">
+                  علامات تجارية راسخة، شركات ناشئة طموحة، وصناع محتوى وأعمال
+                  تبحث عن تسويق متكامل وليس منشورات عشوائية.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Portfolio Section -->
       <section class="cm-section" id="portfolio">
         <div class="cm-container">
@@ -343,7 +371,7 @@
                 </span>
                 <div>
                   <h4>البريد الإلكتروني</h4>
-                  <p data-cm="contact-email">core.media.333@gmail.com</p>
+                  <p><a href="mailto:core.media.333@gmail.com" data-cm="contact-email">core.media.333@gmail.com</a></p>
                 </div>
               </div>
               <div class="cm-contact-item" data-aos="fade-up" data-aos-delay="200">
@@ -353,8 +381,17 @@
                   </svg>
                 </span>
                 <div>
-                  <h4>واتساب</h4>
-                  <p dir="ltr" data-cm="contact-whatsapp">01019132369</p>
+                  <h4>واتساب وتليفون</h4>
+                  <p><a href="tel:+201043957385" dir="ltr" data-cm="contact-whatsapp">01043957385</a></p>
+                </div>
+              </div>
+              <div class="cm-contact-item" data-aos="fade-up" data-aos-delay="250">
+                <span class="cm-contact-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                </span>
+                <div>
+                  <h4>مواعيد العمل</h4>
+                  <p>السبت إلى الخميس، من 10 صباحًا لـ 8 مساءً</p>
                 </div>
               </div>
               <div class="cm-contact-social-btns" data-aos="fade-up" data-aos-delay="300">
@@ -364,11 +401,15 @@
                   </svg>
                   فيسبوك
                 </a>
-                <a href="https://wa.me/201019132369" target="_blank" class="cm-btn" data-cm="contact-whatsapp-btn">
+                <a href="https://wa.me/201043957385" target="_blank" class="cm-btn" data-cm="contact-whatsapp-btn">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 8px;">
                     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.067 2.877 1.215 3.076.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
                   </svg>
                   واتساب
+                </a>
+                <a href="https://www.tiktok.com/@core.media18" target="_blank" rel="noopener" class="cm-btn">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 8px;"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.4 6.4 0 1 0 5.4 6.3V8.7a8 8 0 0 0 4.6 1.5V6.8A4.7 4.7 0 0 1 16.6 2z"/></svg>
+                  تيك توك
                 </a>
               </div>
             </div>
@@ -403,6 +444,11 @@
       </div>
     </footer>
 
+    <a class="cm-whatsapp-float" id="whatsapp-float" href="https://wa.me/201043957385" target="_blank" rel="noopener" aria-label="كلمنا على واتساب">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.067 2.877 1.215 3.076.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      <span>كلمنا واتساب</span>
+    </a>
+
     <button class="cm-back-to-top" aria-label="العودة للأعلى">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="m18 15-6-6-6 6"/>
@@ -424,10 +470,10 @@
       </div>
     </div>
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="youtube-utils.js"></script>
-    <script src="playlist-loader.js"></script>
-    <script src="portfolio-carousel.js"></script>
-    <script src="script.js"></script>
+    <script src="/youtube-utils.js"></script>
+    <script src="/playlist-loader.js"></script>
+    <script src="/portfolio-carousel.js"></script>
+    <script src="/client-groups.js"></script>
+    <script src="/script.js"></script>
   </body>
 </html>

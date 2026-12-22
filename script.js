@@ -227,7 +227,25 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   };
 
+  const introPlayed = document.documentElement.classList.contains("cm-skip-intro");
+  let skipIntro = null;
+
   const startPreloader = async () => {
+    if (!preloader) return;
+    if (introPlayed) {
+      preloader.classList.add("is-hidden");
+      return;
+    }
+    try { localStorage.setItem("cmIntroSeen", "1"); } catch (_) {}
+    const skipped = new Promise((resolve) => { skipIntro = resolve; });
+    document.getElementById("preloader-skip")?.addEventListener("click", () => skipIntro());
+    await Promise.race([playIntro(), skipped]);
+    preloader.classList.add("is-hidden");
+    introSounds.stop();
+    document.body.style.overflow = "";
+  };
+
+  const playIntro = async () => {
     // Prevent scrolling while preloading
     document.body.style.overflow = "hidden";
     introSounds.start();
@@ -279,27 +297,28 @@ document.addEventListener("DOMContentLoaded", () => {
     preloader.classList.add("is-closing");
     
     await new Promise((r) => setTimeout(r, 800));
-    preloader.classList.add("is-hidden");
-    introSounds.stop();
-    document.body.style.overflow = "";
-
-    // Initialize AOS after preloader
-    if (window.AOS) {
-      AOS.refresh();
-    }
   };
 
   const preloaderPromise = startPreloader();
 
-  // Initialize AOS
-  if (window.AOS) {
-    AOS.init({
-      duration: 800,
-      easing: "ease-out-cubic",
-      once: true,
-      offset: 50,
+  // Fade sections in as they are reached. Content stays visible if this never runs.
+  const revealObserver = "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.remove("cm-reveal");
+          revealObserver.unobserve(entry.target);
+        });
+      }, { rootMargin: "0px 0px -40px 0px" })
+    : null;
+  const revealOnScroll = () => {
+    if (!revealObserver) return;
+    document.querySelectorAll("[data-aos]:not([data-revealed])").forEach((element) => {
+      element.setAttribute("data-revealed", "");
+      element.classList.add("cm-reveal");
+      revealObserver.observe(element);
     });
-  }
+  };
 
   // Scroll Progress Bar & Header Background
   const progressBar = document.querySelector(".cm-scroll-progress");
@@ -313,6 +332,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (progressBar) progressBar.style.width = scrolled + "%";
       
       if (header) {
+        header.classList.toggle("is-past-intro", winScroll > 320);
         if (winScroll > 50) {
           header.classList.add("scrolled");
         } else {
@@ -342,7 +362,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const INTRO_VIDEO_DISMISSED_KEY = "cmIntroVideoDismissedV1";
-  let WHATSAPP_E164 = "201019132369";
+  let WHATSAPP_E164 = "201043957385";
   // English subtitles are configurable from the Admin Panel; defaults cover old saved categories.
   const DEFAULT_EN_CATEGORY_LABELS = {
     restaurants: "Restaurants",
@@ -372,7 +392,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // GitHub-backed static CMS snapshot, published by Vercel on every saved commit.
   // This response must be authoritative, including when brands is [].
   const loadPublicCms = async () => {
-    const response = await fetch("data/cms.json", { cache: "no-store" });
+    const response = await fetch("/data/cms.json", { cache: "no-store" });
     if (!response.ok) throw new Error("تعذر تحميل بيانات الموقع.");
     const document = await response.json();
     if (!document?.site || !Array.isArray(document.site.galleryItems)) {
@@ -566,7 +586,19 @@ document.addEventListener("DOMContentLoaded", () => {
     if (fb && contact.facebookUrl) fb.setAttribute("href", contact.facebookUrl);
     const waBtn = document.querySelector('[data-cm="contact-whatsapp-btn"]');
     if (waBtn && WHATSAPP_E164) waBtn.setAttribute("href", `https://wa.me/${WHATSAPP_E164}`);
+    document.getElementById("whatsapp-float")?.setAttribute("href", `https://wa.me/${WHATSAPP_E164}`);
+    document.querySelector('[data-cm="contact-whatsapp"]')?.setAttribute("href", `tel:+${WHATSAPP_E164}`);
+    if (contact.email) document.querySelector('[data-cm="contact-email"]')?.setAttribute("href", `mailto:${contact.email}`);
   };
+
+  // Some videos have no full-height cover. YouTube answers with a grey 120px
+  // placeholder instead of an error, so check the size and use the standard cover.
+  document.addEventListener("load", (event) => {
+    const image = event.target;
+    if (image instanceof HTMLImageElement && image.naturalWidth === 120 && image.src.endsWith("/oardefault.jpg")) {
+      image.src = image.src.replace("oardefault", "hqdefault");
+    }
+  }, true);
 
   const sortBrands = (brands) =>
     [...brands].sort((a, b) => {
@@ -601,16 +633,22 @@ document.addEventListener("DOMContentLoaded", () => {
       .join(" ");
 
     const cover = safeImageUrl(brand.coverUrl) || safeImageUrl(designs[0]?.file);
-    const fallbackThumbnail = videos.map((m) => window.cmYouTube?.thumbnail(m.file)).find(Boolean) || "";
+    const fallbackThumbnail = videos.map((m) => {
+      const url = window.cmYouTube?.thumbnail(m.file) || "";
+      return window.cmYouTube?.parse(m.file)?.short ? url.replace("hqdefault", "oardefault") : url;
+    }).find(Boolean) || "";
     const thumbnail = cover || fallbackThumbnail;
     const hasPlaylist = videos.some((m) => window.cmYouTube?.parse(m.file)?.kind === "playlist");
     const thumbHtml = thumbnail
-      ? `<img src="${escAttr(thumbnail)}" alt="${escAttr(brand.name)}" loading="lazy" /><span class="cm-portfolio-thumb-label">${escAttr(brand.name)}</span>`
+      ? `<img src="${escAttr(thumbnail)}" alt="${escAttr(brand.name)}" loading="lazy" />`
       : hasPlaylist
         ? `<span class="cm-playlist-card-cover"><span class="cm-playlist-card-icon" aria-hidden="true">▶</span><span>${escAttr(brand.name)}</span><small>PLAYLIST · YOUTUBE</small></span>`
         : `<span>${escAttr(brand.name)}</span>`;
 
-    return `<article class="cm-portfolio-card" data-category="${category}" data-market="${brand.market}" data-images="${escAttr(dataImages)}" data-videos="${escAttr(dataVideos)}" data-video-orientations="${escAttr(dataVideoOrientations)}" tabindex="0" role="button" aria-label="${escAttr(`عرض ${hasVideo ? "فيديو" : "تصميم"}: ${brand.name}`)}">
+    const isPortrait = videos.length > 0 && videos.every((m) => m.orientation === "portrait" ||
+      (m.orientation !== "landscape" && window.cmYouTube?.parse(m.file)?.short));
+
+    return `<article class="cm-portfolio-card${isPortrait ? " is-portrait" : ""}" data-category="${category}" data-market="${brand.market}" data-images="${escAttr(dataImages)}" data-videos="${escAttr(dataVideos)}" data-video-orientations="${escAttr(dataVideoOrientations)}" tabindex="0" role="button" aria-label="${escAttr(`عرض ${hasVideo ? "فيديو" : "تصميم"}: ${brand.name}`)}">
       <div class="cm-portfolio-thumb ${thumbnail ? "has-cover" : hasPlaylist ? "placeholder-video cm-playlist-cover" : "placeholder-video"}">
         ${thumbHtml}
         ${hasVideo ? '<span class="cm-media-play-indicator" aria-hidden="true">▶</span>' : ""}
@@ -662,11 +700,16 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     return categoryIdFor(brand) === categoryId;
   };
-  const visibleCategories = () => EGYPT_CATEGORIES.filter((item) => item.visible !== false);
+  // A section with nothing in it stays hidden until work is added to it from the dashboard.
+  const hasWork = (category) => portfolioData.some((brand) => brandInCategory(brand, category.id)) ||
+    (pendingPlaylistsByCategory.get(category.id) || 0) > 0 || failedPlaylistsByCategory.has(category.id);
+  const visibleCategories = () => EGYPT_CATEGORIES.filter((item) => item.visible !== false && hasWork(item));
+  const slugFor = (category) => String(category.enLabel || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || category.id;
+  let activeClient = null;
   const gridEl = document.getElementById("category-grid");
   const screenEl = document.getElementById("category-screen");
   const backButton = document.getElementById("back-to-guide");
-  const resultsBar = document.getElementById("category-results-bar");
   let portfolioData = [];
   let activeCategory = null;
   const pendingPlaylistsByCategory = new Map();
@@ -697,17 +740,65 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
+  // Landing page strip: one video per client, taking turns between the sections.
+  const featuredRoot = document.getElementById("featured-works");
+  let featuredIds = "";
+  const renderFeatured = () => {
+    if (!featuredRoot || [...pendingPlaylistsByCategory.values()].some(Boolean)) return;
+    const queues = visibleCategories().map((category) => window.cmClients
+      .group(portfolioData.filter((brand) => brandInCategory(brand, category.id)), (brand) => brand.name)
+      .map((client) => ({ ...client.items[0], name: client.label })));
+    const picks = [];
+    for (let turn = 0; picks.length < 8 && queues.some((queue) => queue[turn]); turn += 1) {
+      for (const queue of queues) if (queue[turn] && picks.length < 8) picks.push(queue[turn]);
+    }
+    const ids = picks.map((brand) => brand.id).join();
+    if (ids === featuredIds) return;
+    featuredIds = ids;
+    featuredRoot.innerHTML = picks.length ? carouselMarkup(picks, "video") : "";
+    document.getElementById("featured").hidden = !picks.length;
+    if (!activeCategory) window.cmPortfolioCarousel?.mount(featuredRoot);
+  };
+
+  // Never show more than two endlessly looping strips for any media type.
+  // Up to 8 works use one strip. For 9+ works use two balanced strips;
+  // above 16 works, each strip can contain more than 8 to preserve the
+  // two-strip limit (e.g., 17 => 9+8, 20 => 10+10).
+  const splitIntoStrips = items => {
+    if (items.length <= 8) return items.length ? [items] : [];
+    const firstSize = Math.ceil(items.length / 2);
+    return [items.slice(0, firstSize), items.slice(firstSize)];
+  };
+  const carouselMarkup = (list, type) => {
+    const noun = type === "video" ? "الفيديوهات" : "التصميمات";
+    const strips = splitIntoStrips(list);
+    return '<div class="cm-work-carousel-strips" data-media-strips="' + type + '">' +
+      strips.map((strip, index) =>
+        '<div class="cm-work-carousel" data-work-carousel="' + type + '" data-strip-number="' + (index + 1) + '">' +
+          '<div class="cm-work-carousel-viewport" role="region" aria-roledescription="شريط متحرك" aria-label="شريط ' + noun + ' ' + (index + 1) + ' من ' + strips.length + ' - اسحب للعرض" tabindex="0">' +
+            '<div class="cm-work-carousel-track">' + strip.map(buildCardHtml).join("") + '</div>' +
+          '</div>' +
+        '</div>'
+      ).join("") +
+    '</div>';
+  };
+
   const renderCategoryGuide = () => {
+    renderFeatured();
     if (!gridEl) return;
+    if (!visibleCategories().length) {
+      gridEl.innerHTML = `<p class="cm-category-loading">الأعمال مش بتحمّل دلوقتي. <a href="https://wa.me/${escAttr(WHATSAPP_E164)}" target="_blank" rel="noopener">كلمنا على واتساب</a> ونبعتلك شغلنا.</p>`;
+      return;
+    }
     gridEl.innerHTML = visibleCategories().map((category, index) => {
       const count = portfolioData.filter((brand) => brandInCategory(brand, category.id)).length;
       const cover = safeImageUrl(category.coverUrl);
-      return `<button type="button" class="cm-category-choice ${cover ? "cm-category-has-cover" : ""}" data-select-category="${escAttr(category.id)}" style="--choice-index:${index}">
+      return `<a href="/works/${escAttr(encodeURIComponent(slugFor(category)))}" class="cm-category-choice ${cover ? "cm-category-has-cover" : ""}" data-select-category="${escAttr(category.id)}" style="--choice-index:${index}">
         ${cover ? `<img class="cm-category-choice-cover" src="${escAttr(cover)}" alt="" loading="lazy" />` : ""}
         <span class="cm-category-choice-top"><span class="cm-category-choice-icon">${categoryIconFor(category)}</span><span class="cm-category-choice-num">${String(index+1).padStart(2, "0")}</span></span>
         <span class="cm-category-choice-title"><span class="cm-category-choice-name" lang="ar">${escAttr(category.label)}</span>${category.enLabel ? `<span class="cm-category-choice-english" lang="en" dir="ltr">${escAttr(category.enLabel)}</span>` : ""}</span>
-        <span class="cm-category-choice-bottom"><span>${escAttr(category.tagline || (count ? `${count} عمل` : "استكشف القسم"))}</span><span class="cm-category-choice-arrow">${categoryArrow}</span></span>
-      </button>`;
+        <span class="cm-category-choice-bottom"><span>${escAttr(category.tagline || (count > 2 ? `${count} ${count > 10 ? "عمل" : "أعمال"}` : "استكشف القسم"))}</span><span class="cm-category-choice-arrow">${categoryArrow}</span></span>
+      </a>`;
     }).join("");
   };
 
@@ -731,50 +822,30 @@ document.addEventListener("DOMContentLoaded", () => {
           failures.map(f => '<a href="' + escAttr(f.url) + '" target="_blank" rel="noopener noreferrer">' + escAttr(f.name) + ' ↗</a>').join(' · ') +
         '</p>'
       : '';
-    // Never show more than two endlessly looping strips for any media type.
-    // Up to 8 works use one strip. For 9+ works use two balanced strips;
-    // above 16 works, each strip can contain more than 8 to preserve the
-    // two-strip limit (e.g., 17 => 9+8, 20 => 10+10).
-    const splitIntoStrips = items => {
-      if (!items.length) return [];
-      const count = items.length <= 8 ? 1 : 2;
-      const firstSize = Math.ceil(items.length / count);
-      return count === 1
-        ? [items]
-        : [items.slice(0, firstSize), items.slice(firstSize)];
-    };
-    const carouselMarkup = (list, type) => {
-      if (!list.length) return '<p class="cm-media-empty">مفيش ' + (type === "video" ? "فيديوهات" : "تصميمات") + ' معروضة في القسم ده حاليًا.</p>';
-      const noun = type === "video" ? "الفيديوهات" : "التصميمات";
-      const strips = splitIntoStrips(list);
-      return '<div class="cm-work-carousel-strips" data-media-strips="' + type + '">' +
-        strips.map((strip, index) =>
-          '<div class="cm-work-carousel" data-work-carousel="' + type + '" data-strip-number="' + (index + 1) + '">' +
-            '<div class="cm-work-carousel-viewport" role="region" aria-roledescription="شريط متحرك" aria-label="شريط ' + noun + ' ' + (index + 1) + ' من ' + strips.length + ' - اسحب للعرض" tabindex="0">' +
-              '<div class="cm-work-carousel-track">' + strip.map(buildCardHtml).join("") + '</div>' +
-            '</div>' +
-          '</div>'
-        ).join("") +
-      '</div>';
-    };
-    const designList = carouselMarkup(designs, "design");
-    const videoList = videos.length || waiting
-      ? carouselMarkup(videos, "video")
-      : '<p class="cm-media-empty">مفيش فيديوهات معروضة في القسم ده حاليًا.</p>';
+    // Keep each client's videos next to each other, and offer the clients as filters.
+    const clients = window.cmClients.group(videos, brand => brand.name);
+    const filterClients = clients.length > 1 ? clients.filter(client => client.items.length > 1) : [];
+    if (!filterClients.some(client => client.key === activeClient)) activeClient = null;
+    const shownVideos = clients.filter(client => !activeClient || client.key === activeClient)
+      .flatMap(client => client.items.map(brand => brand.name.includes("|") ? brand : { ...brand, name: client.label }));
+    const filterButton = (key, label, count) =>
+      '<button type="button" class="cm-client-filter" data-client="' + escAttr(key) + '" aria-pressed="' + ((activeClient || "") === key) + '">' +
+        escAttr(label) + ' <span>' + count + '</span></button>';
+    const filterMarkup = filterClients.length && !waiting
+      ? '<div class="cm-client-filters" role="group" aria-label="اختار العميل">' + filterButton("", "الكل", videos.length) +
+          filterClients.map(client => filterButton(client.key, client.label, client.items.length)).join("") + '</div>'
+      : '';
+    const section = (type, title, noun, list, count, extra) =>
+      '<section class="cm-media-section cm-media-' + type + '" aria-labelledby="cm-' + type + '-heading">' +
+        '<div class="cm-media-section-heading"><h3 id="cm-' + type + '-heading">' + title + '</h3>' +
+        (count > 2 ? '<span class="cm-media-section-count">' + count + ' ' + (count > 10 ? noun : noun + (type === "videos" ? "هات" : "ات")) + '</span>' : '') + '</div>' +
+        list + extra +
+      '</section>';
     groupsRoot.innerHTML =
       '<div class="cm-media-category-layout">' +
-        '<section class="cm-media-section cm-media-designs" aria-labelledby="cm-designs-heading">' +
-          '<div class="cm-media-section-heading"><div>' +
-          '<h3 id="cm-designs-heading">التصميمات</h3></div>' +
-          '<span class="cm-media-section-count">' + designs.length + ' تصميم</span></div>' +
-          designList +
-        '</section>' +
-        '<section class="cm-media-section cm-media-videos" aria-labelledby="cm-videos-heading">' +
-          '<div class="cm-media-section-heading"><div>' +
-          '<h3 id="cm-videos-heading">الفيديوهات</h3></div>' +
-          '<span class="cm-media-section-count">' + videos.length + ' فيديو</span></div>' +
-          videoList + loadingMarkup + errorMarkup +
-        '</section>' +
+        (videos.length || waiting || failures.length
+          ? section("videos", "الفيديوهات", "فيديو", filterMarkup + (videos.length ? carouselMarkup(shownVideos, "video") : ""), videos.length, loadingMarkup + errorMarkup) : "") +
+        (designs.length ? section("designs", "التصميمات", "تصميم", carouselMarkup(designs, "design"), designs.length, "") : "") +
       '</div>';
     // Match the bilingual names and color pairing on the category-selection cards.
     // Names always come from the editable section configuration (not hardcoded).
@@ -792,37 +863,31 @@ document.addEventListener("DOMContentLoaded", () => {
       categorySubtitle.textContent = "";
       categorySubtitle.hidden = true;
     }
-    if (resultsBar) resultsBar.textContent = designs.length + ' تصميم · ' + videos.length + ' فيديو';
     window.cmPortfolioCarousel?.mount(groupsRoot);
-    if (window.AOS) window.AOS.refresh();
   };
 
   // Single-view navigation: a business portfolio OR a dedicated company page.
   // We keep all existing CMS-managed sections, but only show the requested view.
-  const informationalViews = new Set(["home", "about", "contact"]);
+  const informationalViews = new Set(["about", "contact"]);
   const pageTitles = {
-    guide: "اختيار القسم",
-    home: "الرئيسية",
     about: "من نحن",
     contact: "تواصل معنا",
   };
   const setUrl = (view, id, changeHistory) => {
     if (!changeHistory) return;
-    const url = new URL(window.location.href);
-    url.searchParams.delete("category");
-    url.searchParams.delete("view");
-    if (view === "category") url.searchParams.set("category", id);
-    else if (view !== "guide") url.searchParams.set("view", view);
-    const newUrl = `${url.pathname}${url.search}`;
+    const category = view === "category" && EGYPT_CATEGORIES.find((item) => item.id === id);
+    const newUrl = category ? `/works/${slugFor(category)}` : view === "guide" ? "/" : `/${view}`;
     if (`${window.location.pathname}${window.location.search}` !== newUrl) {
       // Some browsers restrict history changes when previewing via file://.
       // Navigation must still work locally even when pushState is blocked.
       try { window.history.pushState({ view, category: id || null }, "", newUrl); } catch (_) {}
     }
   };
+  const guideTitle = "Core Media | فيديوهات وتصميمات وتسويق لنشاطك";
   const setCurrentView = (view) => {
     document.body.classList.remove("cm-gateway-mode", "cm-category-mode", "cm-page-mode");
     document.body.removeAttribute("data-current-view");
+    document.documentElement.classList.remove("cm-route-pending");
     if (view === "guide") document.body.classList.add("cm-gateway-mode");
     else if (view === "category") document.body.classList.add("cm-category-mode");
     else {
@@ -838,16 +903,17 @@ document.addEventListener("DOMContentLoaded", () => {
       else link.removeAttribute("aria-current");
     });
     const currentCategory = EGYPT_CATEGORIES.find(entry => entry.id === activeCategory);
-    const label = view === "category" ? [currentCategory?.label || "القسم", currentCategory?.enLabel].filter(Boolean).join(" | ") : pageTitles[view];
-    document.title = `${label || "Core Media"} | Core Media & Production`;
+    const label = view === "category" ? (currentCategory?.label || "القسم") : pageTitles[view];
+    document.title = view === "guide" ? guideTitle : view === "category" ? `${label} | أعمال Core Media` : `${label} | Core Media`;
+    revealOnScroll();
     window.scrollTo(0, 0);
-    if (window.AOS) requestAnimationFrame(() => window.AOS.refresh());
   };
 
   const showCategory = (id, changeHistory = true) => {
     const category = visibleCategories().find((item) => item.id === id);
     if (!category) return showCategoryGuide(changeHistory);
     activeCategory = category.id;
+    activeClient = null;
     renderSelectedCategory(category);
     setCurrentView("category");
     setUrl("category", category.id, changeHistory);
@@ -857,32 +923,53 @@ document.addEventListener("DOMContentLoaded", () => {
     activeCategory = null;
     setCurrentView("guide");
     setUrl("guide", null, changeHistory);
+    if (featuredRoot) window.cmPortfolioCarousel?.mount(featuredRoot);
   };
 
   const showInfoPage = (view, changeHistory = true) => {
     if (!informationalViews.has(view)) return showCategoryGuide(changeHistory);
+    activeCategory = null;
     setCurrentView(view);
     setUrl(view, null, changeHistory);
   };
 
-  const restoreViewFromUrl = () => {
+  // Reads /works/<section>, /about and /contact, plus the older ?category= and ?view= links.
+  const routeFromUrl = () => {
     const url = new URL(window.location.href);
-    const category = url.searchParams.get("category");
-    const view = url.searchParams.get("view");
-    if (category && visibleCategories().some((item) => item.id === category)) showCategory(category, false);
-    else if (informationalViews.has(view)) showInfoPage(view, false);
-    else showCategoryGuide(false);
+    const path = decodeURIComponent(url.pathname).replace(/^\/+|\/+$/g, "");
+    const work = path.startsWith("works/") ? path.slice(6) : "";
+    const category = EGYPT_CATEGORIES.find((item) => work ? slugFor(item) === work : item.id === url.searchParams.get("category"));
+    if (category) return { view: "category", id: category.id };
+    const view = informationalViews.has(path) ? path : url.searchParams.get("view");
+    return { view: informationalViews.has(view) ? view : "guide", id: null };
+  };
+  const restoreViewFromUrl = () => {
+    const { view, id } = routeFromUrl();
+    if (view === "category") showCategory(id, false);
+    else if (view === "guide") showCategoryGuide(false);
+    else showInfoPage(view, false);
+    if (view === "guide" && window.location.hash === "#services") document.getElementById("services")?.scrollIntoView();
   };
 
   gridEl?.addEventListener("click", (event) => {
     const choice = event.target.closest("[data-select-category]");
-    if (choice) showCategory(choice.getAttribute("data-select-category"));
+    if (!choice || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    showCategory(choice.getAttribute("data-select-category"));
   });
   backButton?.addEventListener("click", () => showCategoryGuide());
   document.getElementById("portfolio-groups")?.addEventListener("click", (event) => {
     if (event.target.closest("#category-empty-back")) showCategoryGuide();
   });
+  document.getElementById("portfolio-groups")?.addEventListener("click", (event) => {
+    const filter = event.target.closest("[data-client]");
+    if (!filter) return;
+    activeClient = filter.getAttribute("data-client") || null;
+    renderSelectedCategory(EGYPT_CATEGORIES.find((item) => item.id === activeCategory));
+    document.querySelector(`[data-client="${CSS.escape(activeClient || "")}"]`)?.focus({ preventScroll: true });
+  });
   document.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
     const routeLink = event.target.closest("a[data-cm-view]");
     if (routeLink) {
       event.preventDefault();
@@ -893,30 +980,23 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
     // Legacy CTA anchors still route to a single page instead of jumping to hidden content.
-    const hashLink = event.target.closest('a[href^="#"]');
-    if (!hashLink) return;
-    const hash = hashLink.getAttribute("href");
-    if (["#home", "#about", "#contact", "#portfolio", "#services"].includes(hash)) {
-      event.preventDefault();
-      if (hash === "#portfolio") {
-        if (activeCategory) showCategory(activeCategory);
-        else showCategoryGuide();
-      } else {
-        showInfoPage(hash === "#services" ? "home" : hash.substring(1));
-        if (hash === "#services") requestAnimationFrame(() => document.getElementById("services")?.scrollIntoView());
-      }
-    }
+    const hashLink = event.target.closest('a[href*="#"]');
+    const hash = hashLink?.getAttribute("href").replace(/^\/?/, "");
+    if (!["#home", "#about", "#contact", "#portfolio", "#services"].includes(hash)) return;
+    event.preventDefault();
+    if (hash === "#about" || hash === "#contact") return showInfoPage(hash.slice(1));
+    if (!document.body.classList.contains("cm-gateway-mode")) showCategoryGuide();
+    const target = document.getElementById(hash === "#portfolio" ? "category-screen" : hash.slice(1));
+    requestAnimationFrame(() => target?.scrollIntoView({ behavior: "smooth" }));
   });
   // A fullscreen media viewer is a history entry of its own: mobile back
   // gestures dismiss it before they can navigate away from the category.
   let pendingLightboxHistoryBack = false;
   const routeMatchesCurrentView = () => {
-    const params = new URL(window.location.href).searchParams;
-    const category = params.get("category");
-    if (category) return activeCategory === category && document.body.classList.contains("cm-category-mode");
-    const view = params.get("view");
-    if (informationalViews.has(view)) return document.body.getAttribute("data-current-view") === view;
-    return document.body.classList.contains("cm-gateway-mode");
+    const { view, id } = routeFromUrl();
+    if (view === "category") return activeCategory === id && document.body.classList.contains("cm-category-mode");
+    if (view === "guide") return document.body.classList.contains("cm-gateway-mode");
+    return document.body.getAttribute("data-current-view") === view;
   };
   window.addEventListener("popstate", event => {
     const savedMedia = event.state?.cmMediaOverlay;
@@ -1241,8 +1321,7 @@ document.addEventListener("DOMContentLoaded", () => {
     introVideoTrigger.addEventListener("click", () => openCompanyIntro({ autoOpen: false }));
   }
 
-  const portfolioRoot = document.getElementById("portfolio-groups");
-  if (portfolioRoot) {
+  for (const portfolioRoot of [document.getElementById("portfolio-groups"), featuredRoot].filter(Boolean)) {
     const activateMedia = target => {
       const tag = target.closest(".cm-tag");
       if (tag) {

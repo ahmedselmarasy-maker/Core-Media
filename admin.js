@@ -92,8 +92,8 @@ document.addEventListener("DOMContentLoaded", () => {
       title: "لنبدأ رحلتك التسويقية",
       text: "نحن هنا لمساعدتك في بناء حضور رقمي قوي ومؤثر. تواصل معنا لمناقشة مشروعك القادم.",
       email: "core.media.333@gmail.com",
-      whatsappDisplay: "01019132369",
-      whatsappE164: "201019132369",
+      whatsappDisplay: "01043957385",
+      whatsappE164: "201043957385",
       facebookUrl: "https://www.facebook.com/share/1bM3zcFksr/",
     },
     sectors: {

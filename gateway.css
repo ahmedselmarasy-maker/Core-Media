@@ -1,11 +1,6 @@
 /* Full-screen business category entry and single-category portfolio */
 body.cm-gateway-mode, body.cm-category-mode {background:#061a2c; min-height:100vh;}
-body.cm-gateway-mode .cm-header,
-body.cm-gateway-mode main,
-body.cm-gateway-mode .cm-footer,
-body.cm-gateway-mode .cm-back-to-top,
-body.cm-gateway-mode .cm-scroll-progress,
-body.cm-gateway-mode .cm-lightbox {display:none !important;}
+body.cm-gateway-mode main > :not(#featured):not(#services):not(#home) {display:none !important;}
 .cm-category-screen {position:relative; isolation:isolate; display:flex; align-items:center; justify-content:center; min-height:100svh; overflow:hidden; padding:42px 24px 35px; color:#f1f6ff; background:radial-gradient(ellipse at 15% 12%,#123f63 0%,transparent 42%),radial-gradient(ellipse at 96% 94%,rgba(238,171,62,.13),transparent 40%),#061523;}
 .cm-category-screen::before {content:""; position:absolute;inset:0;opacity:.075;background:url("core-brand-cover.jpg") center/cover no-repeat; z-index:-2; pointer-events:none;}
 .cm-category-screen::after {content:""; position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,21,35,.95),rgba(6,21,35,.8));z-index:-1;pointer-events:none;}
@@ -38,8 +33,6 @@ body.cm-gateway-mode .cm-lightbox {display:none !important;}
 body.cm-category-mode .cm-category-screen {display:none!important;}
 body.cm-category-mode .cm-header {display:block;background:rgba(255,255,255,.97);}
 body.cm-category-mode main > :not(#portfolio),
-body.cm-category-mode .cm-footer,
-body.cm-category-mode .cm-back-to-top,
 body.cm-category-mode #portfolio .cm-portfolio-filter-block {display:none!important;}
 .cm-back-to-guide {display:none;border:1px solid rgba(9,162,235,.25);border-radius:999px;background:#edf8ff;color:#0c3251;padding:11px 20px;cursor:pointer;font:700 14px "Cairo",sans-serif;transition:background .2s,transform .2s;}
 body.cm-category-mode .cm-back-to-guide {display:flex;align-items:center;gap:8px;}
@@ -65,10 +58,6 @@ body.cm-category-mode .cm-category-results-bar:not(:empty) {display:block;}
 @media (max-width:710px){.cm-category-screen {padding:26px 16px 32px;}.cm-category-brand {margin-bottom:7px;}.cm-gateway-logo-img {width:min(60vw,260px);}.cm-category-intro {margin-bottom:24px;}.cm-category-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.cm-category-choice {padding:15px;min-height:155px;gap:14px;border-radius:17px;}.cm-category-choice-icon {width:42px;height:42px;}.cm-category-choice-icon svg {width:24px;height:24px;}.cm-category-choice-name {font-size:1.13rem;}.cm-category-choice-bottom {font-size:.68rem;}.cm-category-bottom {gap:9px;font-size:7px;margin-top:22px;}.cm-category-projects-grid {grid-template-columns:1fr;}.cm-back-to-guide {padding:8px 12px;font-size:12px;}body.cm-category-mode #portfolio {padding:38px 0 75px;}body.cm-category-mode .cm-header-inner {gap:12px;}}
 @media (max-width:370px){.cm-category-grid {grid-template-columns:1fr 1fr;}.cm-category-choice {padding:11px;}.cm-category-choice-name {font-size:1rem;}.cm-category-choice-num {font-size:11px;}}
 @media (prefers-reduced-motion:reduce){.cm-category-choice {animation:none;transition:none;}}
-
-/* The supplied transparent logo uses dark navy lettering: display on a light brand plate. */
-.cm-category-brand {padding:4px 30px;border-radius:24px;background:linear-gradient(140deg,#fbfdff 0%,#e5eef7 100%);box-shadow:0 20px 48px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.8);border:1px solid rgba(205,230,247,.55);}
-@media(max-width:710px){.cm-category-brand {padding:2px 20px;border-radius:19px;}}
 
 /* Replace legacy green placeholders with the Core blue / gold / navy identity. */
 body.cm-category-mode .cm-portfolio-thumb.placeholder-video {
@@ -98,12 +87,9 @@ body.cm-page-mode .cm-category-screen {display:none!important;}
 body.cm-page-mode .cm-header {display:block;background:rgba(255,255,255,.97);}
 body.cm-page-mode main {display:block;min-height:calc(100svh - 100px);}
 body.cm-page-mode main > section {display:none!important;}
-body.cm-page-mode[data-current-view="home"] main > #home,
-body.cm-page-mode[data-current-view="home"] main > #services,
 body.cm-page-mode[data-current-view="about"] main > #about,
 body.cm-page-mode[data-current-view="contact"] main > #contact {display:block!important;}
 body.cm-page-mode .cm-back-to-guide {display:flex;align-items:center;gap:8px;}
-body.cm-page-mode .cm-scroll-progress,body.cm-page-mode .cm-footer,body.cm-page-mode .cm-back-to-top {display:none!important;}
 body.cm-page-mode[data-current-view="about"] #about,
 body.cm-page-mode[data-current-view="contact"] #contact {min-height:calc(100svh - 100px);padding-top:clamp(70px,8vh,120px);padding-bottom:70px;}
 body.cm-category-mode .cm-nav,

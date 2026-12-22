@@ -1,5 +1,16 @@
 {
   "version": 2,
+  "functions": {
+    "api/page.mjs": { "includeFiles": "{index.html,data/cms.json}" },
+    "api/sitemap.mjs": { "includeFiles": "data/cms.json" }
+  },
+  "rewrites": [
+    { "source": "/works/:slug", "destination": "/api/page?path=/works/:slug" },
+    { "source": "/about", "destination": "/api/page?path=/about" },
+    { "source": "/contact", "destination": "/api/page?path=/contact" },
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+    { "source": "/robots.txt", "destination": "/api/sitemap?type=robots" }
+  ],
   "headers": [
     {
       "source": "/data/cms.json",

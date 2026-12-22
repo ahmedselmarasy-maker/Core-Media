@@ -118,8 +118,8 @@
         ? String(video.title) : `${sourceBrand.name} · فيديو ${index + 1}`,
       market: sourceBrand.market,
       egyptCategory: sourceBrand.egyptCategory,
-      media: [{ type: 'video', file: `https://www.youtube.com/watch?v=${video.id}`, title: video.title || `فيديو ${index + 1}`, orientation: sourceMedia.orientation || 'auto' }],
-      coverUrl: `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`,
+      media: [{ type: 'video', file: video.short ? `https://www.youtube.com/shorts/${video.id}` : `https://www.youtube.com/watch?v=${video.id}`, title: video.title || `فيديو ${index + 1}`, orientation: video.short ? 'portrait' : sourceMedia.orientation || 'auto' }],
+      coverUrl: `https://i.ytimg.com/vi/${video.id}/${video.short ? 'oardefault' : 'hqdefault'}.jpg`,
       sortOrder: (Number(sourceBrand.sortOrder) || 0) + index / 10000,
     }));
   }

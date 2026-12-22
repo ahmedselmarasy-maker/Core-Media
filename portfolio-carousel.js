@@ -23,7 +23,7 @@
     const elapsed = lastFrame ? Math.min(now - lastFrame, 60) : 0;
     lastFrame = now;
     if (elapsed > 0 && !document.hidden && !reducedMotion.matches &&
-        document.body.classList.contains("cm-category-mode") &&
+        !document.body.classList.contains("cm-page-mode") &&
         !document.querySelector(".cm-lightbox.is-open")) {
       for (const instance of instances) {
         const { viewport, unit, hovered, focused, interactingUntil } = instance;
