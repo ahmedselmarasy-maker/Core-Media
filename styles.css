@@ -566,7 +566,7 @@ a {
   margin: 0 auto 2.5rem;
 }
 
-.cm-section-head h2 {
+.cm-section-head :is(h1, h2) {
   margin: 0 0 1rem;
   font-size: clamp(2rem, 5vw, 2.8rem);
   font-weight: 800;

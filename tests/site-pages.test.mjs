@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import page from '../api/page.mjs';
+import site from '../api/site.mjs';
 import sitemap from '../api/sitemap.mjs';
 import { applyOverrides, cleanTitle, collectPlaylistVideos, markShorts } from '../api/playlist.mjs';
 
@@ -28,7 +29,7 @@ const get = (handler, path) => handler.fetch(new Request(`https://example.com${p
 let res = await get(page, '/api/page?path=/works/medical');
 let html = await res.text();
 assert.equal(res.status, 200);
-assert.match(html, /<title>طبي \| أعمال Core Media<\/title>/);
+assert.match(html, /<title>تصوير فيديوهات للدكاترة والعيادات \| كور ميديا Core Media<\/title>/);
 assert.match(html, /<link rel="canonical" href="https:\/\/example\.com\/works\/medical"/);
 assert.equal(html.match(/<title>/g).length, 1);
 res = await get(page, '/about');
@@ -39,6 +40,28 @@ assert.equal(res.status, 302, 'An empty section returns to the landing page');
 const xml = await (await get(sitemap, '/api/sitemap')).text();
 assert.ok(xml.includes('https://example.com/works/lectures') && !xml.includes('/works/restaurants'));
 assert.match(await (await get(sitemap, '/api/sitemap?type=robots')).text(), /Sitemap: https:\/\/example\.com\/sitemap\.xml/);
+
+// Every address in the sitemap opens, has one h1 and one title, and translations point at each other.
+const robots = await (await get(sitemap, '/api/sitemap?type=robots')).text();
+assert.match(robots, /Allow: \/api\/playlist/);
+const titles = new Set();
+for (const path of [...xml.matchAll(/<loc>https:\/\/example\.com([^<]*)<\/loc>/g)].map((match) => match[1])) {
+  if (path === '/') continue;
+  const handler = /^\/(en|services)/.test(path) ? site : page;
+  const response = await get(handler, path);
+  const text = await response.text();
+  assert.equal(response.status, 200, path);
+  assert.equal(text.match(/<h1[ >]/g).length, 1, path);
+  const title = text.match(/<title>(.*?)<\/title>/)[1];
+  assert.ok(!titles.has(title), `Repeated title ${title}`);
+  titles.add(title);
+  JSON.parse(text.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+  for (const [, href] of text.matchAll(/hreflang="(?:ar|en)" href="https:\/\/example\.com([^"]*)"/g)) assert.ok(xml.includes(`example.com${href}<`), href);
+}
+assert.ok(titles.size > 20);
+assert.equal((await get(site, '/services/nothing')).status, 404);
+const { SERVICES, SAMPLES } = await import('../lib/services.mjs');
+for (const service of SERVICES) for (const id of service.samples) assert.ok(xml.includes(`/works/${SAMPLES[id].works}<`), id);
 
 const context = { window: {} };
 vm.runInNewContext(fs.readFileSync(new URL('../client-groups.js', import.meta.url), 'utf8'), context);

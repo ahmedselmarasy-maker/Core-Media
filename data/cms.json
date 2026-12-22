@@ -142,7 +142,7 @@
           "enLabel": "Medical",
           "icon": "medical",
           "visible": true,
-          "description": "",
+          "description": "فيديوهات وريلز للدكاترة والعيادات والمراكز الطبية، بتشرح المعلومة ببساطة وتخلي المريض يطمن قبل ما يحجز.",
           "tagline": "",
           "coverUrl": ""
         },
@@ -162,7 +162,7 @@
           "enLabel": "Cafés",
           "icon": "cafes",
           "visible": true,
-          "description": "",
+          "description": "ريلز وإعلانات للكافيهات: العروض والأجواء والمشروبات متصورة في المكان.",
           "tagline": "",
           "coverUrl": ""
         },
@@ -172,7 +172,7 @@
           "enLabel": "Education",
           "icon": "education",
           "visible": true,
-          "description": "",
+          "description": "فيديوهات للمدرسين بتوصل طريقة شرحك للطلبة وأولياء الأمور، من الفكرة والسكريبت لحد المونتاج.",
           "tagline": "",
           "coverUrl": ""
         },
@@ -182,7 +182,7 @@
           "enLabel": "Lectures",
           "icon": "education",
           "visible": true,
-          "description": "",
+          "description": "تصوير ومونتاج محاضرات ودروس كاملة، بصوت واضح وشرح ظاهر على الشاشة.",
           "tagline": "",
           "coverUrl": ""
         },
@@ -192,7 +192,7 @@
           "enLabel": "Learning Platforms",
           "icon": "tech",
           "visible": true,
-          "description": "",
+          "description": "إعلانات وفيديوهات شرح للمنصات التعليمية، باللهجة اللي بيتكلم بيها طلابها.",
           "tagline": "",
           "coverUrl": ""
         },
@@ -202,7 +202,7 @@
           "enLabel": "Shops & Brands",
           "icon": "retail",
           "visible": true,
-          "description": "",
+          "description": "إعلانات فيديو للمحلات والبراندات: نظارات وعطور ولبس، بفكرة تبيع مش مجرد لقطات حلوة.",
           "tagline": "",
           "coverUrl": ""
         },
@@ -212,7 +212,7 @@
           "enLabel": "Relationships",
           "icon": "heart",
           "visible": true,
-          "description": "",
+          "description": "فيديوهات توعية عن العلاقات والزواج، بحوار قريب من الناس وصورة سينمائية.",
           "tagline": "",
           "coverUrl": ""
         },
@@ -222,7 +222,7 @@
           "enLabel": "Core Media Reels",
           "icon": "playlists",
           "visible": true,
-          "description": "",
+          "description": "فيديوهاتنا إحنا: بنحكي فيها إزاي بنفكر ونصور ونعمل المونتاج.",
           "tagline": "",
           "coverUrl": ""
         },

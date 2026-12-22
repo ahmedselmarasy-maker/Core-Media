@@ -1,11 +1,14 @@
 {
   "version": 2,
   "functions": {
-    "api/page.mjs": { "includeFiles": "{index.html,data/cms.json}" },
+    "api/page.mjs": { "includeFiles": "{index.html,data/cms.json,data/video-overrides.json}" },
     "api/playlist.mjs": { "includeFiles": "data/video-overrides.json" },
     "api/sitemap.mjs": { "includeFiles": "data/cms.json" }
   },
   "rewrites": [
+    { "source": "/services/:slug", "destination": "/api/site?path=/services/:slug" },
+    { "source": "/en", "destination": "/api/site?path=/en" },
+    { "source": "/en/services/:slug", "destination": "/api/site?path=/en/services/:slug" },
     { "source": "/works/:slug", "destination": "/api/page?path=/works/:slug" },
     { "source": "/about", "destination": "/api/page?path=/about" },
     { "source": "/contact", "destination": "/api/page?path=/contact" },

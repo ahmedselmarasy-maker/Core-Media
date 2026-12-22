@@ -150,19 +150,22 @@ async function fromYouTubeApi(playlistId, key) {
   if (!videos.length) throw new Error('No public videos were found in this playlist');
   return videos;
 }
+// Every visible video of a playlist: { id, title, short }.
+export async function loadPlaylist(playlistId) {
+  let videos;
+  if (process.env.YOUTUBE_API_KEY) {
+    try { videos = await fromYouTubeApi(playlistId, process.env.YOUTUBE_API_KEY); }
+    catch (_) { videos = await fromPublicPlaylistPage(playlistId); }
+  } else videos = await fromPublicPlaylistPage(playlistId);
+  return applyOverrides(await markShorts(videos, playlistId), await readOverrides());
+}
 export default {
   async fetch(request) {
     if (request.method !== 'GET') return json({ error: 'Method not allowed' }, 405);
     const playlistId = new URL(request.url).searchParams.get('id') || '';
     if (!ID_RE.test(playlistId)) return json({ error: 'Invalid playlist ID' }, 400);
     try {
-      let videos;
-      if (process.env.YOUTUBE_API_KEY) {
-        try { videos = await fromYouTubeApi(playlistId, process.env.YOUTUBE_API_KEY); }
-        catch (_) { videos = await fromPublicPlaylistPage(playlistId); }
-      } else videos = await fromPublicPlaylistPage(playlistId);
-      videos = await markShorts(videos, playlistId);
-      return json({ videos: applyOverrides(videos, await readOverrides()), playlistId });
+      return json({ videos: await loadPlaylist(playlistId), playlistId });
     } catch (error) {
       return json({ error: error?.message || 'Unable to read YouTube playlist' }, 502);
     }

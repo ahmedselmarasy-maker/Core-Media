@@ -562,13 +562,20 @@ document.addEventListener("DOMContentLoaded", () => {
     const services = content.services || {};
     setText('[data-cm="services-title"]', services.title);
     setText('[data-cm="services-subtitle"]', services.subtitle);
+    // Service cards keep the wording from the admin panel and lead to the matching service page.
+    const servicePages = {
+      "الاستراتيجية التسويقية": "marketing-strategy", "صناعة المحتوى": "social-media-content", "الهوية البصرية": "branding-design",
+      "تخطيط الحملات": "marketing-strategy", "التصميم والفيديو": "video-production", "شراء الإعلانات": "paid-ads",
+    };
+    const serviceTitle = (title) => servicePages[title]
+      ? `<a href="/services/${servicePages[title]}">${escAttr(title)}</a>` : escAttr(title || "");
     const servicesGrid = document.querySelector('[data-cm="services-grid"]');
     if (servicesGrid && Array.isArray(services.items) && services.items.length) {
       servicesGrid.innerHTML = services.items
         .map(
           (item, i) => `
         <article class="cm-card" data-aos="fade-up" data-aos-delay="${(i + 1) * 100}">
-          <h3 class="cm-gradient-text">${escAttr(item.title || "")}</h3>
+          <h3 class="cm-gradient-text">${serviceTitle(item.title)}</h3>
           <p>${escAttr(item.text || "")}</p>
           <ul>${(item.bullets || []).map((b) => `<li>${escAttr(b)}</li>`).join("")}</ul>
         </article>`
@@ -875,6 +882,13 @@ document.addEventListener("DOMContentLoaded", () => {
       categorySubtitle.textContent = "";
       categorySubtitle.hidden = true;
     }
+    const sectionCta = document.getElementById("section-cta");
+    if (sectionCta) {
+      sectionCta.hidden = false;
+      sectionCta.querySelector("[data-section-text]").textContent = category.description;
+      sectionCta.querySelector("[data-section-whatsapp]").href =
+        `https://wa.me/${WHATSAPP_E164}?text=${encodeURIComponent(`أهلًا كور ميديا، شفت شغلكم في قسم ${category.label} ومحتاج عرض سعر`)}`;
+    }
     window.cmPortfolioCarousel?.mount(groupsRoot);
   };
 
@@ -895,7 +909,9 @@ document.addEventListener("DOMContentLoaded", () => {
       try { window.history.pushState({ view, category: id || null }, "", newUrl); } catch (_) {}
     }
   };
-  const guideTitle = "Core Media | فيديوهات وتصميمات وتسويق لنشاطك";
+  const guideTitle = "كور ميديا Core Media | تصوير ريلز ومونتاج وتسويق في مصر";
+  // The server already gave the opened address its own title; later moves inside the site set theirs.
+  let keepServerTitle = !window.location.search;
   const setCurrentView = (view) => {
     document.body.classList.remove("cm-gateway-mode", "cm-category-mode", "cm-page-mode");
     document.body.removeAttribute("data-current-view");
@@ -916,7 +932,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     const currentCategory = EGYPT_CATEGORIES.find(entry => entry.id === activeCategory);
     const label = view === "category" ? (currentCategory?.label || "القسم") : pageTitles[view];
-    document.title = view === "guide" ? guideTitle : view === "category" ? `${label} | أعمال Core Media` : `${label} | Core Media`;
+    if (!keepServerTitle) document.title = view === "guide" ? guideTitle : `${label} | كور ميديا Core Media`;
+    keepServerTitle = false;
     revealOnScroll();
     window.scrollTo(0, 0);
   };

@@ -16,3 +16,11 @@ Live Core Media website and admin dashboard, deployed from GitHub to Vercel.
 Admin access requires `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `SESSION_SECRET`, `GITHUB_TOKEN`, `GITHUB_REPOSITORY`, and `GITHUB_BRANCH`. `YOUTUBE_API_KEY` is optional; playlist discovery falls back to the YouTube IFrame API.
 
 Old client media and migration/setup files were deleted from the current branch. Prior Git commits and storage at external providers are separate.
+
+## Search pages
+
+- `/services/<slug>` and `/en/services/<slug>`: texts in `lib/services.mjs`, layout in `lib/site-pages.mjs`, styles in `pages.css`.
+- `/en`: the English home page, in `lib/site-pages.mjs`.
+- `/works/<section>`: the sentence under each section is its description in the admin panel; search titles are in `lib/seo.mjs`.
+- Phone, email, hours and social profiles for search engines: `lib/company.mjs`.
+- Moving to a new domain: every page follows the domain it is opened on except the home page. Replace `core-media-eg.vercel.app` in `index.html`, then redirect the old domain to the new one in Vercel.

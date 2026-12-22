@@ -3,25 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- seo:start --><title>Core Media | فيديوهات وتصميمات وتسويق لنشاطك</title>
-    <meta name="description" content="Core Media استوديو تسويق وإنتاج محتوى: فكرة وسكريبت وتصوير ومونتاج وتصميم وإعلانات. اختار مجالك وشوف شغلنا فيه." />
+    <!-- seo:start --><title>كور ميديا Core Media | تصوير ريلز ومونتاج وتسويق في مصر</title>
+    <meta name="description" content="كور ميديا (Core Media) شركة إنتاج فيديو وتسويق في مصر: تصوير ريلز، مونتاج، كتابة سكريبت، تصميم وإعلانات ممولة للدكاترة والمدرسين والكافيهات والمحلات." />
     <link rel="canonical" href="https://core-media-eg.vercel.app/" />
+    <link rel="alternate" hreflang="ar" href="https://core-media-eg.vercel.app/" />
+    <link rel="alternate" hreflang="en" href="https://core-media-eg.vercel.app/en" />
+    <link rel="alternate" hreflang="x-default" href="https://core-media-eg.vercel.app/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Core Media" />
     <meta property="og:locale" content="ar_EG" />
-    <meta property="og:title" content="Core Media | فيديوهات وتصميمات وتسويق لنشاطك" />
-    <meta property="og:description" content="Core Media استوديو تسويق وإنتاج محتوى: فكرة وسكريبت وتصوير ومونتاج وتصميم وإعلانات. اختار مجالك وشوف شغلنا فيه." />
+    <meta property="og:title" content="كور ميديا Core Media | تصوير ريلز ومونتاج وتسويق في مصر" />
+    <meta property="og:description" content="كور ميديا (Core Media) شركة إنتاج فيديو وتسويق في مصر: تصوير ريلز، مونتاج، كتابة سكريبت، تصميم وإعلانات ممولة للدكاترة والمدرسين والكافيهات والمحلات." />
     <meta property="og:url" content="https://core-media-eg.vercel.app/" />
     <meta property="og:image" content="https://core-media-eg.vercel.app/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" /><!-- seo:end -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://core-media-eg.vercel.app/#organization","name":"Core Media","alternateName":["كور ميديا","Core Media Production","Core Media & Production"],"url":"https://core-media-eg.vercel.app/","logo":"https://core-media-eg.vercel.app/apple-touch-icon.png","image":"https://core-media-eg.vercel.app/og-image.jpg","description":"Core Media (كور ميديا) is a video production and marketing agency in Egypt: reels, editing, scripts, design and paid ads.","email":"core.media.333@gmail.com","telephone":"+201043957385","contactPoint":{"@type":"ContactPoint","contactType":"sales","telephone":"+201043957385","availableLanguage":["ar","en"],"hoursAvailable":{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"10:00","closes":"20:00"}},"areaServed":{"@type":"Country","name":"Egypt"},"sameAs":["https://www.facebook.com/profile.php?id=61583585150124","https://www.youtube.com/channel/UCKDzLCZKhhWu2YBNsHUjIUQ","https://www.tiktok.com/@core.media18"]},{"@type":"WebSite","@id":"https://core-media-eg.vercel.app/#website","name":"Core Media","alternateName":["كور ميديا","Core Media Egypt"],"url":"https://core-media-eg.vercel.app/","inLanguage":["ar","en"],"publisher":{"@id":"https://core-media-eg.vercel.app/#organization"}}]}</script><!-- seo:end -->
     <meta name="theme-color" content="#061523" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script>
-      // The logo intro plays on the first visit only.
-      try { if (localStorage.getItem("cmIntroSeen")) document.documentElement.classList.add("cm-skip-intro"); } catch (_) {}
+      // The logo intro plays on the first visit to the home page only.
+      try { if (location.pathname !== "/" || localStorage.getItem("cmIntroSeen")) document.documentElement.classList.add("cm-skip-intro"); } catch (_) {}
       // Inner pages wait for their own content instead of flashing the landing page.
       if (location.pathname !== "/" || location.search) document.documentElement.classList.add("cm-route-pending");
     </script>
@@ -113,6 +117,7 @@
           <a href="/#services">خدماتنا</a>
           <a href="/about" data-cm-view="about">من نحن</a>
           <a href="/contact" data-cm-view="contact">تواصل معنا</a>
+          <a href="/en" lang="en" hreflang="en">English</a>
         </nav>
         <a href="/contact" data-cm-view="contact" class="cm-btn cm-btn-outline">احجز استشارة</a>
         <button class="cm-nav-toggle" aria-label="تبديل القائمة">
@@ -145,7 +150,7 @@
           </div>
           <div class="cm-services-grid" data-cm="services-grid">
             <article class="cm-card" data-aos="fade-up" data-aos-delay="100">
-              <h3 class="cm-gradient-text">الاستراتيجية التسويقية</h3>
+              <h3 class="cm-gradient-text"><a href="/services/marketing-strategy">الاستراتيجية التسويقية</a></h3>
               <p>
                 أبحاث، وتموضع، وخطط تسويق متكاملة مصممة حسب علامتك التجارية
                 وجمهورك وأهدافك.
@@ -158,7 +163,7 @@
             </article>
 
             <article class="cm-card" data-aos="fade-up" data-aos-delay="200">
-              <h3 class="cm-gradient-text">صناعة المحتوى</h3>
+              <h3 class="cm-gradient-text"><a href="/services/social-media-content">صناعة المحتوى</a></h3>
               <p>
                 محتوى يعكس صوت علامتك التجارية ويتحدث بلغة جمهورك عبر مختلف
                 المنصات.
@@ -171,7 +176,7 @@
             </article>
 
             <article class="cm-card" data-aos="fade-up" data-aos-delay="300">
-              <h3 class="cm-gradient-text">الهوية البصرية</h3>
+              <h3 class="cm-gradient-text"><a href="/services/branding-design">الهوية البصرية</a></h3>
               <p>
                 أنظمة بصرية متسقة ولافتة تجعل علامتك التجارية معروفة من أول
                 نظرة.
@@ -184,7 +189,7 @@
             </article>
 
             <article class="cm-card" data-aos="fade-up" data-aos-delay="400">
-              <h3 class="cm-gradient-text">تخطيط الحملات</h3>
+              <h3 class="cm-gradient-text"><a href="/services/marketing-strategy">تخطيط الحملات</a></h3>
               <p>
                 من الفكرة الكبرى إلى جدول تنفيذ تفصيلي على القنوات الرقمية
                 والتقليدية.
@@ -197,7 +202,7 @@
             </article>
 
             <article class="cm-card" data-aos="fade-up" data-aos-delay="500">
-              <h3 class="cm-gradient-text">التصميم والفيديو</h3>
+              <h3 class="cm-gradient-text"><a href="/services/video-production">التصميم والفيديو</a></h3>
               <p>
                 إنتاج مرئي يخطف الأنظار، من الفيديوهات القصيرة إلى التصاميم
                 الإعلانية عالية الجودة.
@@ -210,7 +215,7 @@
             </article>
 
             <article class="cm-card" data-aos="fade-up" data-aos-delay="600">
-              <h3 class="cm-gradient-text">شراء الإعلانات</h3>
+              <h3 class="cm-gradient-text"><a href="/services/paid-ads">شراء الإعلانات</a></h3>
               <p>
                 إدارة ميزانياتك الإعلانية بذكاء لضمان الوصول لأفضل جمهور بأقل
                 تكلفة.
@@ -349,6 +354,12 @@
 
           <div class="cm-category-results-bar" id="category-results-bar" aria-live="polite"></div>
           <div id="portfolio-groups" data-aos="fade-up" aria-live="polite"></div>
+          <div class="cm-section-cta" id="section-cta" hidden>
+            <h2>عايز شغل زي ده لنشاطك؟</h2>
+            <p data-section-text></p>
+            <a class="cm-btn" data-section-whatsapp href="https://wa.me/201043957385" target="_blank" rel="noopener">اطلب عرض سعر على واتساب</a>
+            <a class="cm-link" href="tel:+201043957385">أو اتصل: <span dir="ltr">01043957385</span></a>
+          </div>
 
         </div>
       </section>
@@ -411,6 +422,7 @@
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 8px;"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.4 6.4 0 1 0 5.4 6.3V8.7a8 8 0 0 0 4.6 1.5V6.8A4.7 4.7 0 0 1 16.6 2z"/></svg>
                   تيك توك
                 </a>
+                <a href="https://www.youtube.com/channel/UCKDzLCZKhhWu2YBNsHUjIUQ" target="_blank" rel="noopener" class="cm-btn">يوتيوب</a>
               </div>
             </div>
           </div>
@@ -436,6 +448,17 @@
     </main>
 
     <footer class="cm-footer" data-aos="fade-up">
+      <nav class="cm-container cm-footer-services" aria-label="خدمات كور ميديا">
+          <a href="/services/video-production">تصوير فيديوهات وريلز</a>
+          <a href="/services/video-editing">مونتاج فيديو</a>
+          <a href="/services/scriptwriting">كتابة سكريبت</a>
+          <a href="/services/social-media-content">صناعة محتوى سوشيال ميديا</a>
+          <a href="/services/motion-graphics">موشن جرافيك</a>
+          <a href="/services/branding-design">تصميم وهوية بصرية</a>
+          <a href="/services/paid-ads">إعلانات ممولة</a>
+          <a href="/services/marketing-strategy">خطة تسويق</a>
+          <a href="/en" lang="en" hreflang="en">English</a>
+      </nav>
       <div class="cm-container cm-footer-inner">
         <span>© <span id="year"></span> Core Media. جميع الحقوق محفوظة.</span>
         <div class="cm-footer-links">
