@@ -160,3 +160,5 @@ body[data-current-view="contact"] .cm-whatsapp-float { display: none; }
   .cm-logo-mark, body .cm-header .cm-logo-mark { width: 96px; }
   .cm-work-carousel .cm-portfolio-card.is-portrait { flex-basis: 46vw; width: 46vw !important; max-width: 200px; }
 }
+
+.cm-contact-icon { flex-shrink: 0; }
