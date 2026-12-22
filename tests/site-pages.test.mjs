@@ -4,7 +4,7 @@ import vm from 'node:vm';
 import page from '../api/page.mjs';
 import site from '../api/site.mjs';
 import sitemap from '../api/sitemap.mjs';
-import { applyOverrides, cleanTitle, collectPlaylistVideos, markShorts } from '../api/playlist.mjs';
+import { applyOverrides, cleanTitle, collectPlaylistVideos, loadCoreReels, markShorts } from '../api/playlist.mjs';
 
 // YouTube view counts never reach the site as part of a client's name.
 for (const [raw, expected] of [
@@ -24,6 +24,14 @@ assert.deepEqual(collectPlaylistVideos([lockup], 'PL1234567890'), [{ id: '4fGmSf
 assert.deepEqual(await markShorts([{ id: 'a' }, { id: 'b' }], 'PL1234567890', async () => [{ id: 'b' }]), [{ id: 'a' }, { id: 'b', short: true }]);
 assert.deepEqual(applyOverrides([{ id: 'old', title: 'x' }, { id: 'keep', title: 'y' }], { names: { keep: 'z' }, replacedBy: { old: 'new' } }),
   [{ id: 'keep', title: 'z' }]);
+
+// Core's own reels: the channel's uploads by title, plus the playlist, once each.
+const reel = { id: 'new', title: 'كور ميديا | جديد' }, listed = { id: 'old', title: 'كور ميديا | قديم' };
+const lists = { UUKDzLCZKhhWu2YBNsHUjIUQ: [reel, { id: 'client', title: 'د. محمد | كور ميديا | عنوان' }, listed], PLCsOqA2hXOEI: [listed, { id: 'extra', title: 'كواليس' }] };
+assert.deepEqual((await loadCoreReels(async (id) => lists[id])).map((video) => video.id), ['new', 'old', 'extra']);
+const without = (missing) => async (id) => { if (id === missing) throw new Error('test: list unavailable'); return lists[id]; };
+assert.deepEqual((await loadCoreReels(without('UUKDzLCZKhhWu2YBNsHUjIUQ'))).map((video) => video.id), ['old', 'extra']);
+assert.deepEqual((await loadCoreReels(without('PLCsOqA2hXOEI'))).map((video) => video.id), ['new', 'old']);
 
 const get = (handler, path) => handler.fetch(new Request(`https://example.com${path}`, { headers: { 'x-forwarded-host': 'example.com' } }));
 let res = await get(page, '/api/page?path=/works/medical');

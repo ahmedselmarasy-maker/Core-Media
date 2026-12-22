@@ -6,12 +6,19 @@ const ID_RE = /^[A-Za-z0-9_-]{10,100}$/;
 const VIDEO_RE = /^[A-Za-z0-9_-]{11}$/;
 // YouTube's automatic list of every public Short on the Core Media Production channel.
 const CORE_SHORTS_LIST = 'UUSHKDzLCZKhhWu2YBNsHUjIUQ';
+// Core Media's own reels. New ones are published straight to the channel, so this section
+// also takes every public upload whose title starts with the company name.
+const CORE_REELS_LIST = 'PLCsOqA2hXOEI';
+const CORE_UPLOADS_LIST = 'UUKDzLCZKhhWu2YBNsHUjIUQ';
+const CORE_TITLE = /^\s*كور ميديا\s*\|/;
 const cacheHeaders = {
   'Content-Type': 'application/json; charset=utf-8',
   'Cache-Control': 'public, max-age=0, s-maxage=1800, stale-while-revalidate=86400',
 };
-const json = (body, status = 200) => new Response(JSON.stringify(body), {
-  status, headers: status === 200 ? cacheHeaders : { ...cacheHeaders, 'Cache-Control': 'no-store' },
+// Short enough for a reel to show within minutes of its publishing time.
+const REELS_CACHE = 'public, max-age=0, s-maxage=120, stale-while-revalidate=60';
+const json = (body, status = 200, cacheControl = cacheHeaders['Cache-Control']) => new Response(JSON.stringify(body), {
+  status, headers: { ...cacheHeaders, 'Cache-Control': status === 200 ? cacheControl : 'no-store' },
 });
 
 function parseInitialData(html) {
@@ -150,13 +157,24 @@ async function fromYouTubeApi(playlistId, key) {
   if (!videos.length) throw new Error('No public videos were found in this playlist');
   return videos;
 }
+async function readList(playlistId) {
+  if (process.env.YOUTUBE_API_KEY) {
+    try { return await fromYouTubeApi(playlistId, process.env.YOUTUBE_API_KEY); }
+    catch (_) { /* read the public page instead */ }
+  }
+  return fromPublicPlaylistPage(playlistId);
+}
+// Newest uploads first, then whatever else the playlist holds. Either list may fail alone.
+export async function loadCoreReels(read = readList) {
+  const [uploads, playlist] = await Promise.allSettled([read(CORE_UPLOADS_LIST), read(CORE_REELS_LIST)]);
+  for (const result of [uploads, playlist]) if (result.status === 'rejected') console.error('Unable to read a Core reels list', result.reason);
+  const reels = [...(uploads.value || []).filter((video) => CORE_TITLE.test(video.title)), ...(playlist.value || [])];
+  if (!reels.length) throw new Error('No public videos were found in this playlist');
+  return [...new Map(reels.map((video) => [video.id, video])).values()];
+}
 // Every visible video of a playlist: { id, title, short }.
 export async function loadPlaylist(playlistId) {
-  let videos;
-  if (process.env.YOUTUBE_API_KEY) {
-    try { videos = await fromYouTubeApi(playlistId, process.env.YOUTUBE_API_KEY); }
-    catch (_) { videos = await fromPublicPlaylistPage(playlistId); }
-  } else videos = await fromPublicPlaylistPage(playlistId);
+  const videos = playlistId === CORE_REELS_LIST ? await loadCoreReels() : await readList(playlistId);
   return applyOverrides(await markShorts(videos, playlistId), await readOverrides());
 }
 export default {
@@ -165,7 +183,7 @@ export default {
     const playlistId = new URL(request.url).searchParams.get('id') || '';
     if (!ID_RE.test(playlistId)) return json({ error: 'Invalid playlist ID' }, 400);
     try {
-      return json({ videos: await loadPlaylist(playlistId), playlistId });
+      return json({ videos: await loadPlaylist(playlistId), playlistId }, 200, playlistId === CORE_REELS_LIST ? REELS_CACHE : undefined);
     } catch (error) {
       return json({ error: error?.message || 'Unable to read YouTube playlist' }, 502);
     }
