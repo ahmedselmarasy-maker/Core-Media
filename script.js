@@ -730,7 +730,10 @@ document.addEventListener("DOMContentLoaded", () => {
     refreshVisibleCategory();
     try {
       const videos = await window.cmPlaylistLoader.getVideos(item.file);
-      const cards = window.cmPlaylistLoader.asPortfolioBrands(brand, item, videos);
+      // A video can be listed on its own and inside a playlist of the same section: show it once.
+      const listed = new Set(portfolioData.filter((other) => categoryIdFor(other) === cat)
+        .flatMap((other) => (other.media || []).map((media) => window.cmYouTube?.parse(media.file)?.id)));
+      const cards = window.cmPlaylistLoader.asPortfolioBrands(brand, item, videos.filter((video) => !listed.has(video.id)));
       portfolioData = sortBrands([...portfolioData, ...cards]);
     } catch (error) {
       console.error('Unable to expand YouTube playlist:', item.file, error);

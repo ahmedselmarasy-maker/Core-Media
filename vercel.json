@@ -2,6 +2,7 @@
   "version": 2,
   "functions": {
     "api/page.mjs": { "includeFiles": "{index.html,data/cms.json}" },
+    "api/playlist.mjs": { "includeFiles": "data/video-overrides.json" },
     "api/sitemap.mjs": { "includeFiles": "data/cms.json" }
   },
   "rewrites": [

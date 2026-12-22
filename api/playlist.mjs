@@ -1,5 +1,7 @@
 /* Public, read-only playlist discovery.
    Prefer YouTube Data API when configured; otherwise read the public playlist page. */
+import { readFile } from 'node:fs/promises';
+
 const ID_RE = /^[A-Za-z0-9_-]{10,100}$/;
 const VIDEO_RE = /^[A-Za-z0-9_-]{11}$/;
 const cacheHeaders = {
@@ -47,7 +49,17 @@ function rendererTitle(renderer) {
   if (Array.isArray(title?.runs)) return cleanTitle(title.runs.map((run) => run?.text || '').join(''));
   return cleanTitle(renderer?.accessibilityText);
 }
-function collectPlaylistVideos(data, playlistId) {
+// data/video-overrides.json: names to show instead of the YouTube title, and old
+// uploads to hide because the same video now exists under a newer id.
+export function applyOverrides(videos, { names = {}, replacedBy = {} } = {}) {
+  return videos.filter((video) => !Object.hasOwn(replacedBy, video.id))
+    .map((video) => (Object.hasOwn(names, video.id) ? { ...video, title: names[video.id] } : video));
+}
+async function readOverrides() {
+  try { return JSON.parse(await readFile(new URL('../data/video-overrides.json', import.meta.url), 'utf8')); }
+  catch (error) { console.error('Unable to read video overrides', error); return {}; }
+}
+export function collectPlaylistVideos(data, playlistId) {
   const videos = [], seen = new Set();
   const add = (id, title, short = false) => {
     if (!VIDEO_RE.test(String(id || '')) || seen.has(id)) return;
@@ -74,6 +86,11 @@ function collectPlaylistVideos(data, playlistId) {
         const endpoint = renderer.navigationEndpoint?.watchEndpoint;
         if (!endpoint?.playlistId || endpoint.playlistId === playlistId) add(renderer.videoId, rendererTitle(renderer));
       }
+    }
+    // Current layout of playlists that hold full-length videos.
+    const lockup = node.lockupViewModel;
+    if (lockup?.contentType === 'LOCKUP_CONTENT_TYPE_VIDEO') {
+      add(lockup.contentId, lockup.metadata?.lockupMetadataViewModel?.title?.content);
     }
     for (const child of Object.values(node)) visit(child);
   };
@@ -127,7 +144,7 @@ export default {
         try { videos = await fromYouTubeApi(playlistId, process.env.YOUTUBE_API_KEY); }
         catch (_) { videos = await fromPublicPlaylistPage(playlistId); }
       } else videos = await fromPublicPlaylistPage(playlistId);
-      return json({ videos, playlistId });
+      return json({ videos: applyOverrides(videos, await readOverrides()), playlistId });
     } catch (error) {
       return json({ error: error?.message || 'Unable to read YouTube playlist' }, 502);
     }

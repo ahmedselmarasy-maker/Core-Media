@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import page from '../api/page.mjs';
 import sitemap from '../api/sitemap.mjs';
-import { cleanTitle } from '../api/playlist.mjs';
+import { applyOverrides, cleanTitle, collectPlaylistVideos } from '../api/playlist.mjs';
 
 // YouTube view counts never reach the site as part of a client's name.
 for (const [raw, expected] of [
@@ -15,6 +15,13 @@ for (const [raw, expected] of [
   ['د. محمد شوقي | علاج الخشونة • 3 آلاف مشاهدة', 'د. محمد شوقي | علاج الخشونة'],
   ['درس, الجزء الأول', 'درس, الجزء الأول'],
 ]) assert.equal(cleanTitle(raw), expected);
+
+// Playlists of full-length videos, renamed videos and replaced uploads.
+const lockup = { lockupViewModel: { contentId: '4fGmSfsDaIg', contentType: 'LOCKUP_CONTENT_TYPE_VIDEO',
+  metadata: { lockupMetadataViewModel: { title: { content: 'شرح التوالي' } } } } };
+assert.deepEqual(collectPlaylistVideos([lockup], 'PL1234567890'), [{ id: '4fGmSfsDaIg', title: 'شرح التوالي' }]);
+assert.deepEqual(applyOverrides([{ id: 'old', title: 'x' }, { id: 'keep', title: 'y' }], { names: { keep: 'z' }, replacedBy: { old: 'new' } }),
+  [{ id: 'keep', title: 'z' }]);
 
 const get = (handler, path) => handler.fetch(new Request(`https://example.com${path}`, { headers: { 'x-forwarded-host': 'example.com' } }));
 let res = await get(page, '/api/page?path=/works/medical');

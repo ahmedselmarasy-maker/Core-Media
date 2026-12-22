@@ -308,6 +308,18 @@
         "sourceProject": ""
       },
       {
+        "id": "core-yt-GuMktBXdXTc",
+        "type": "video",
+        "market": "egypt",
+        "category": "education",
+        "title": "أ. هالة عمر | إزاي تجيب 100 في الفلسفة وعلم النفس؟",
+        "file": "https://youtube.com/shorts/GuMktBXdXTc",
+        "orientation": "auto",
+        "visible": true,
+        "sortOrder": 5,
+        "sourceProject": ""
+      },
+      {
         "id": "8042b025-4a63-40a5-94dd-59e5130cc37a",
         "type": "video",
         "market": "egypt",
