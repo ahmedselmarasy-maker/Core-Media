@@ -34,10 +34,11 @@ function parseInitialData(html) {
 }
 
 // Shorts titles arrive as "<title>, <view count> - play Short"; keep only the title.
+// View counts must never show on the site, whichever separator YouTube uses.
 export function cleanTitle(value) {
   return String(value || '')
     .replace(/\s*-\s*(?:play Short|تشغيل فيديو Shorts)$/i, '')
-    .replace(/,\s*(?:(?:no|[\d.,]+\s*(?:thousand|million|[KMB])?)\s+views?|(?:لا\s+)?مشاهد\S*(?:\s+\S+)?|[\d.,\u0660-\u0669]+\s*(?:ألف|آلاف|مليون)?\s*مشاهد\S*)$/i, '')
+    .replace(/\s*[,،·•|–-]\s*(?:(?:no|[\d.,]+\s*(?:thousand|million|[KMB])?)\s+views?|(?:لا\s+)?مشاهد\S*(?:\s+\S+)?|[\d.,\u0660-\u0669]+\s*(?:ألف|آلاف|مليون)?\s*مشاهد\S*)$/i, '')
     .trim();
 }
 function rendererTitle(renderer) {

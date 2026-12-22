@@ -11,6 +11,8 @@ for (const [raw, expected] of [
   ['Bono 3, مشاهدتان (2) - تشغيل فيديو Shorts', 'Bono 3'],
   ['د آيه1, مشاهدة واحدة - تشغيل فيديو Shorts', 'د آيه1'],
   ['Clip, 1,234 views - play Short', 'Clip'],
+  ['د. محمد شوقي | علاج الخشونة، ١٢ مشاهدة - تشغيل فيديو Shorts', 'د. محمد شوقي | علاج الخشونة'],
+  ['د. محمد شوقي | علاج الخشونة • 3 آلاف مشاهدة', 'د. محمد شوقي | علاج الخشونة'],
   ['درس, الجزء الأول', 'درس, الجزء الأول'],
 ]) assert.equal(cleanTitle(raw), expected);
 
@@ -36,4 +38,9 @@ const groups = context.window.cmClients.group(
   ['د محمدشوقي1', 'د محمد شوقي 2', 'Arkid2', 'اركيد', 'شرح | فيزياء | د. أحمد السنباوي', 'مس ريهام'], (title) => title);
 assert.deepEqual(Array.from(groups, (g) => [g.label, g.items.length].join(':')),
   ['د محمد شوقي:2', 'اركيد:2', 'د. أحمد السنباوي:1', 'مس ريهام:1']);
+const parse = (name) => ({ ...context.window.cmClients.parse(name) });
+assert.deepEqual(parse('د. محمد شوقي | علاج الخشونة'), { client: 'د. محمد شوقي', title: 'علاج الخشونة' });
+assert.deepEqual(parse('شرح التوالي | فيزياء 3 ثانوي | د. أحمد السنباوي'), { client: 'د. أحمد السنباوي', title: 'شرح التوالي · فيزياء 3 ثانوي' });
+assert.deepEqual(parse('Bono | إعلان الافتتاح'), { client: 'Bono', title: 'إعلان الافتتاح' });
+assert.deepEqual(parse('د محمد شوقي14'), { client: 'د محمد شوقي', title: '' });
 console.log('PASS: clean titles, page titles, empty sections, sitemap, robots, client grouping.');

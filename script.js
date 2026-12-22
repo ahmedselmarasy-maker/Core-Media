@@ -648,13 +648,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const isPortrait = videos.length > 0 && videos.every((m) => m.orientation === "portrait" ||
       (m.orientation !== "landscape" && window.cmYouTube?.parse(m.file)?.short));
 
+    const work = window.cmClients.parse(brand.name);
+
     return `<article class="cm-portfolio-card${isPortrait ? " is-portrait" : ""}" data-category="${category}" data-market="${brand.market}" data-images="${escAttr(dataImages)}" data-videos="${escAttr(dataVideos)}" data-video-orientations="${escAttr(dataVideoOrientations)}" tabindex="0" role="button" aria-label="${escAttr(`عرض ${hasVideo ? "فيديو" : "تصميم"}: ${brand.name}`)}">
       <div class="cm-portfolio-thumb ${thumbnail ? "has-cover" : hasPlaylist ? "placeholder-video cm-playlist-cover" : "placeholder-video"}">
         ${thumbHtml}
         ${hasVideo ? '<span class="cm-media-play-indicator" aria-hidden="true">▶</span>' : ""}
       </div>
       <div class="cm-portfolio-info">
-        <h3 class="cm-gradient-text">${escAttr(brand.name)}</h3>
+        <h3 class="cm-gradient-text">${escAttr(brand.clientLabel || brand.name)}</h3>
+        ${brand.clientLabel && work.title ? `<p class="cm-portfolio-work-title">${escAttr(work.title)}</p>` : ""}
         <div class="cm-portfolio-tags">
           <div class="cm-portfolio-tags-row cm-portfolio-tags-designs">${renderTags(designs, "تصميم")}</div>
           <div class="cm-portfolio-tags-row cm-portfolio-tags-videos">${renderTags(videos, "فيديو")}</div>
@@ -747,7 +750,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!featuredRoot || [...pendingPlaylistsByCategory.values()].some(Boolean)) return;
     const queues = visibleCategories().map((category) => window.cmClients
       .group(portfolioData.filter((brand) => brandInCategory(brand, category.id)), (brand) => brand.name)
-      .map((client) => ({ ...client.items[0], name: client.label })));
+      .map((client) => ({ ...client.items[0], clientLabel: client.label })));
     const picks = [];
     for (let turn = 0; picks.length < 8 && queues.some((queue) => queue[turn]); turn += 1) {
       for (const queue of queues) if (queue[turn] && picks.length < 8) picks.push(queue[turn]);
@@ -827,7 +830,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const filterClients = clients.length > 1 ? clients.filter(client => client.items.length > 1) : [];
     if (!filterClients.some(client => client.key === activeClient)) activeClient = null;
     const shownVideos = clients.filter(client => !activeClient || client.key === activeClient)
-      .flatMap(client => client.items.map(brand => brand.name.includes("|") ? brand : { ...brand, name: client.label }));
+      .flatMap(client => client.items.map(brand => ({ ...brand, clientLabel: client.label })));
     const filterButton = (key, label, count) =>
       '<button type="button" class="cm-client-filter" data-client="' + escAttr(key) + '" aria-pressed="' + ((activeClient || "") === key) + '">' +
         escAttr(label) + ' <span>' + count + '</span></button>';

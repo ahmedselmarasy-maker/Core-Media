@@ -4,14 +4,26 @@
   // Same client typed in more than one language.
   const ALIASES = { arkid: "اركيد" };
 
-  // "حل أسئلة ... | د. أحمد السنباوي" names the client last; "د محمد شوقي14" is client + number.
-  const clientOf = (title) => {
-    const text = String(title || "").trim();
+  // Titles that people (doctors, teachers) or medical centres go by.
+  const PERSON = /^(?:(?:أ\.?\s?)?د|أ|م|دكتور|دكتورة|مستر|مس|أستاذ|أستاذة|مركز|عيادة)[.\s]/u;
+
+  // Splits a video name into its client and its own title.
+  // Standard form: "د. محمد شوقي | عنوان الفيديو". Older lectures put the name last,
+  // and "د محمد شوقي14" is a client + number with no title yet.
+  const parse = (name) => {
+    const text = String(name || "").replace(/\s+/g, " ").trim();
     const parts = text.split("|").map((part) => part.trim()).filter(Boolean);
-    const name = parts.length > 1 ? parts[parts.length - 1] : text.replace(/[\s\d\u0660-\u0669]+$/u, "");
-    const label = name.replace(/\s+/g, " ").trim() || text;
-    return ALIASES[label.toLowerCase()] || label;
+    let client = text.replace(/[\s\d\u0660-\u0669]+$/u, "") || text;
+    if (parts.length > 1) {
+      const nameIsLast = !PERSON.test(parts[0]) && PERSON.test(parts[parts.length - 1]);
+      client = nameIsLast ? parts.pop() : parts.shift();
+    }
+    return {
+      client: ALIASES[client.toLowerCase()] || client,
+      title: text.includes("|") && parts.length ? parts.join(" · ") : "",
+    };
   };
+  const clientOf = (name) => parse(name).client;
 
   // Ignore spacing, dots and common Arabic spelling variants when matching names.
   const keyOf = (name) => String(name || "").toLowerCase()
@@ -32,5 +44,5 @@
     return [...clients.values()];
   };
 
-  window.cmClients = Object.freeze({ clientOf, keyOf, group });
+  window.cmClients = Object.freeze({ parse, clientOf, keyOf, group });
 })();
