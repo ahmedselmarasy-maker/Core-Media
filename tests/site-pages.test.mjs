@@ -22,6 +22,7 @@ const lockup = { lockupViewModel: { contentId: '4fGmSfsDaIg', contentType: 'LOCK
   metadata: { lockupMetadataViewModel: { title: { content: 'شرح التوالي' } } } } };
 assert.deepEqual(collectPlaylistVideos([lockup], 'PL1234567890'), [{ id: '4fGmSfsDaIg', title: 'شرح التوالي' }]);
 assert.deepEqual(await markShorts([{ id: 'a' }, { id: 'b' }], 'PL1234567890', async () => [{ id: 'b' }]), [{ id: 'a' }, { id: 'b', short: true }]);
+assert.deepEqual(applyOverrides([{ id: 'refused', title: 'x' }, { id: 'keep', title: 'y' }], { hidden: ['refused'] }).map((v) => v.id), ['keep']);
 assert.deepEqual(applyOverrides([{ id: 'old', title: 'x' }, { id: 'keep', title: 'y' }], { names: { keep: 'z' }, replacedBy: { old: 'new' } }),
   [{ id: 'keep', title: 'z' }]);
 

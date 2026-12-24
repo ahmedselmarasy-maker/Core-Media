@@ -60,10 +60,11 @@ function rendererTitle(renderer) {
   if (Array.isArray(title?.runs)) return cleanTitle(title.runs.map((run) => run?.text || '').join(''));
   return cleanTitle(renderer?.accessibilityText);
 }
-// data/video-overrides.json: names to show instead of the YouTube title, and old
+// data/video-overrides.json: `hidden` videos never show (the client refused them),
+// names to show instead of the YouTube title, and old
 // uploads to hide because the same video now exists under a newer id.
-export function applyOverrides(videos, { names = {}, replacedBy = {} } = {}) {
-  return videos.filter((video) => !Object.hasOwn(replacedBy, video.id))
+export function applyOverrides(videos, { names = {}, replacedBy = {}, hidden = [] } = {}) {
+  return videos.filter((video) => !Object.hasOwn(replacedBy, video.id) && !hidden.includes(video.id))
     .map((video) => (Object.hasOwn(names, video.id) ? { ...video, title: names[video.id] } : video));
 }
 async function readOverrides() {
