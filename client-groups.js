@@ -15,7 +15,9 @@
     const parts = text.split("|").map((part) => part.trim()).filter(Boolean);
     let client = text.replace(/[\s\d\u0660-\u0669]+$/u, "") || text;
     if (parts.length > 1) {
-      const nameIsLast = !PERSON.test(parts[0]) && PERSON.test(parts[parts.length - 1]);
+      // A name is short: "كور ميديا | دكتور وعايز عيادتك تظهر؟" ends with a title, not a doctor.
+      const last = parts[parts.length - 1];
+      const nameIsLast = !PERSON.test(parts[0]) && PERSON.test(last) && !/[؟?]/.test(last) && last.split(" ").length <= 4;
       client = nameIsLast ? parts.pop() : parts.shift();
     }
     return {

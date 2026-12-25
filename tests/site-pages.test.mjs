@@ -84,4 +84,5 @@ assert.deepEqual(parse('د. محمد شوقي | علاج الخشونة'), { cli
 assert.deepEqual(parse('شرح التوالي | فيزياء 3 ثانوي | د. أحمد السنباوي'), { client: 'د. أحمد السنباوي', title: 'شرح التوالي · فيزياء 3 ثانوي' });
 assert.deepEqual(parse('Bono | إعلان الافتتاح'), { client: 'Bono', title: 'إعلان الافتتاح' });
 assert.deepEqual(parse('د محمد شوقي14'), { client: 'د محمد شوقي', title: '' });
+assert.deepEqual(parse('كور ميديا | دكتور وعايز عيادتك تظهر بشكل احترافي؟'), { client: 'كور ميديا', title: 'دكتور وعايز عيادتك تظهر بشكل احترافي؟' });
 console.log('PASS: clean titles, page titles, empty sections, sitemap, robots, client grouping.');
