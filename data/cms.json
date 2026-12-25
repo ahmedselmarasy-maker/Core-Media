@@ -504,6 +504,18 @@
         "sourceProject": ""
       },
       {
+        "id": "core-playlist-PLZ_HeCOX5kC4",
+        "type": "video",
+        "market": "egypt",
+        "category": "cafes",
+        "title": "أعمال الكافيهات (قناة Core Media)",
+        "file": "https://www.youtube.com/playlist?list=PLZ_HeCOX5kC4",
+        "orientation": "auto",
+        "visible": true,
+        "sortOrder": 0,
+        "sourceProject": ""
+      },
+      {
         "id": "core-playlist-PLCsOqA2hXOEI",
         "type": "video",
         "market": "egypt",
