@@ -152,7 +152,7 @@
           "enLabel": "Restaurants",
           "icon": "restaurants",
           "visible": true,
-          "description": "تصميمات وإعلانات للمطاعم في مصر والسعودية: أصناف وعروض ومواسم بشكل يفتح النفس.",
+          "description": "فيديوهات وتصميمات إعلانات للمطاعم في مصر والسعودية: أصناف وعروض ومواسم بشكل يفتح النفس.",
           "tagline": "",
           "coverUrl": ""
         },
@@ -510,6 +510,18 @@
         "category": "cafes",
         "title": "أعمال الكافيهات (قناة Core Media)",
         "file": "https://www.youtube.com/playlist?list=PLZ_HeCOX5kC4",
+        "orientation": "auto",
+        "visible": true,
+        "sortOrder": 0,
+        "sourceProject": ""
+      },
+      {
+        "id": "core-playlist-PLGyGWpCfLfeA",
+        "type": "video",
+        "market": "egypt",
+        "category": "restaurants",
+        "title": "أعمال المطاعم (قناة Core Media)",
+        "file": "https://www.youtube.com/playlist?list=PLGyGWpCfLfeA",
         "orientation": "auto",
         "visible": true,
         "sortOrder": 0,
